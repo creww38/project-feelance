@@ -1,117 +1,1212 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAK-YATASHI — Madrasah Aliyah Kejuruan Tarbiyatusshibyan</title>
-<meta name="description" content="Website resmi MAK-YATASHI: berita, pengumuman, agenda, galeri, PPDB, dan layanan sekolah.">
-<style>
-:root{--hijau:#14532d;--hijau2:#166534;--emas:#d4a017;--bg:#f6f7f4;--kartu:#fff;--teks:#1c2420;--redup:#5b6b61;--garis:#e2e8e2;--merah:#b91c1c;--radius:14px}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--teks);line-height:1.55}
-a{color:var(--hijau2)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--garis)}
-.nav{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
-.logo-slot{width:46px;height:46px;border:2px dashed var(--emas);border-radius:12px;display:grid;place-items:center;font-size:.55rem;color:var(--redup);text-align:center;background:#fffbe9;flex-shrink:0}
-.brand{font-weight:800;font-size:1.25rem;color:var(--hijau);letter-spacing:.02em}
-.brand small{display:block;font-size:.68rem;font-weight:600;color:var(--redup);letter-spacing:.04em}
-.menu{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
-.menu a{text-decoration:none;color:var(--teks);font-size:.9rem;font-weight:600;padding:7px 10px;border-radius:9px}
-.menu a:hover{background:#eaf3ec}
-.btn{display:inline-block;border:0;cursor:pointer;font-weight:700;font-size:.9rem;padding:9px 16px;border-radius:10px;background:var(--hijau2);color:#fff;text-decoration:none}
-.btn:hover{background:var(--hijau)}
-.btn.emas{background:var(--emas);color:#231a00}
-.btn.garis{background:#fff;color:var(--hijau);border:1.5px solid var(--hijau2)}
-.btn.kecil{padding:6px 11px;font-size:.82rem}
-.btn:disabled{opacity:.55;cursor:wait}
-.hero{background:linear-gradient(135deg,var(--hijau),#1e6b3c 60%,#2c7a45);color:#fff;padding:56px 0 64px}
-.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;max-width:720px}
-.hero p{margin:14px 0 22px;max-width:640px;color:#dcefe0}
-.hero .aksi{display:flex;gap:10px;flex-wrap:wrap}
-.foto-slot{margin-top:28px;border:2px dashed rgba(255,255,255,.55);border-radius:var(--radius);padding:34px 16px;text-align:center;color:#dcefe0;font-size:.9rem;background:rgba(255,255,255,.06)}
-section{padding:44px 0 8px}
-h2.judul{font-size:1.55rem;color:var(--hijau)}
-p.sub{color:var(--redup);margin:4px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px}
-.kartu h3{font-size:1.05rem;line-height:1.35}
-.kartu .meta{font-size:.8rem;color:var(--redup)}
-.kartu p{font-size:.92rem;color:#37463d}
-.badge{align-self:flex-start;font-size:.72rem;font-weight:700;background:#eaf3ec;color:var(--hijau);padding:3px 9px;border-radius:99px}
-.badge.pin{background:#fdf3d7;color:#7a5b00}
-.thumb{border:2px dashed var(--garis);border-radius:10px;min-height:130px;display:grid;place-items:center;color:var(--redup);font-size:.82rem;text-align:center;padding:12px;background:#fbfcfa}
-.thumb img{max-width:100%;border-radius:8px;display:block}
-.state{border:1.5px dashed var(--garis);border-radius:var(--radius);padding:28px 18px;text-align:center;color:var(--redup);background:#fff}
-.state.err{border-color:#f0c9c9;color:var(--merah);background:#fff7f7}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
-input,select,textarea{font:inherit;font-size:.93rem;padding:10px 12px;border:1.5px solid var(--garis);border-radius:10px;background:#fff;width:100%}
-input:focus,select:focus,textarea:focus{outline:2px solid #9fc7ab;border-color:var(--hijau2)}
-.toolbar input{width:auto;flex:1;min-width:200px}
-label{font-size:.85rem;font-weight:700;display:block;margin-bottom:5px}
-.field{margin-bottom:13px}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 16px}
-.panel{background:#fff;border:1px solid var(--garis);border-radius:var(--radius);padding:22px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
-.tabs button{border:1.5px solid var(--garis);background:#fff;padding:8px 14px;border-radius:99px;font-weight:700;font-size:.87rem;cursor:pointer;color:var(--teks)}
-.tabs button.aktif{background:var(--hijau2);border-color:var(--hijau2);color:#fff}
-table{width:100%;border-collapse:collapse;font-size:.9rem}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--garis);vertical-align:top}
-th{color:var(--redup);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
-.tbl-wrap{overflow-x:auto}
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.stat{background:#fff;border:1px solid var(--garis);border-radius:var(--radius);padding:18px;text-align:center}
-.stat b{font-size:1.9rem;color:var(--hijau);display:block}
-.stat span{font-size:.83rem;color:var(--redup);font-weight:600}
-.notif{padding:12px 14px;border-radius:10px;margin-bottom:16px;font-size:.92rem;display:none}
-.notif.ok{display:block;background:#e9f6ec;color:#14532d;border:1px solid #bfe3c8}
-.notif.err{display:block;background:#fdf0f0;color:var(--merah);border:1px solid #f0c9c9}
-dialog{border:0;border-radius:16px;max-width:680px;width:calc(100% - 32px);padding:0;box-shadow:0 24px 60px rgba(0,0,0,.25)}
-dialog::backdrop{background:rgba(10,25,15,.55)}
-.dlg-body{padding:26px}
-.dlg-body h3{font-size:1.35rem;margin-bottom:6px;color:var(--hijau)}
-.dlg-body .isi{white-space:pre-wrap;margin-top:14px;font-size:.95rem}
-footer{margin-top:56px;background:var(--hijau);color:#dcefe0;padding:36px 0 26px}
-footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
-footer h4{color:#fff;margin-bottom:10px}
-footer a{color:#dcefe0;text-decoration:none;display:block;padding:3px 0;font-size:.92rem}
-footer .bawah{border-top:1px solid rgba(255,255,255,.2);margin-top:26px;padding-top:16px;font-size:.85rem;text-align:center}
-.hidden{display:none!important}
-@media(max-width:640px){.menu{margin-left:0}.hero{padding:38px 0 46px}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAK-YATASHI — Madrasah Aliyah Kejuruan Tarbiyatusshibyan</title>
+    <meta name="description" content="Website resmi MAK-YATASHI: berita, pengumuman, agenda, galeri, PPDB, dan layanan sekolah.">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Inter -->
+    <link href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700,800" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --bs-body-font-family: 'Inter', sans-serif;
+            --gradient-primary: linear-gradient(310deg, #2152ff, #21d4fd);
+            --gradient-dark: linear-gradient(310deg, #141727, #3a416f);
+            --soft-bg: #f8f9fa;
+            --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+            --card-shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--soft-bg);
+            color: #344767;
+            overflow-x: hidden;
+        }
+
+        /* ========== ANIMASI CUSTOM ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .animate-fadeInDown {
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .animate-fadeInLeft {
+            animation: fadeInLeft 0.8s ease-out;
+        }
+
+        .animate-fadeInRight {
+            animation: fadeInRight 0.8s ease-out;
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .animate-pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* ========== NAVBAR BLUR ========== */
+        .navbar-blur {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            margin: 16px 20px;
+            padding: 10px 24px;
+            z-index: 1030;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #344767;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        /* ===== LOGO SEKOLAH - BISA DIGANTI ===== */
+        .school-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            object-fit: cover;
+            /* Ganti background dengan logo sekolah */
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .school-logo:hover {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .school-logo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .school-logo .default-icon {
+            color: #fff;
+            font-size: 1.2rem;
+        }
+
+        /* Logo di footer */
+        .footer-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .footer-logo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .nav-link {
+            color: #67748e !important;
+            font-weight: 500;
+            padding: 8px 16px !important;
+            border-radius: 8px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 60%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #344767 !important;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-gradient {
+            background: var(--gradient-primary);
+            color: #fff !important;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(33, 82, 255, 0.3);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-gradient:hover::before {
+            left: 100%;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(33, 82, 255, 0.4);
+        }
+
+        .btn-outline-soft {
+            border: 2px solid #e2e8f0;
+            color: #344767;
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            background: #fff;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline-soft:hover {
+            border-color: #2152ff;
+            color: #2152ff;
+            box-shadow: 0 4px 12px rgba(33, 82, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* ========== BANNER HERO ========== */
+        .banner-section {
+            position: relative;
+            width: 100%;
+            height: 85vh;
+            min-height: 500px;
+            border-radius: 24px;
+            overflow: hidden;
+            margin: 0 auto;
+            max-width: 1400px;
+        }
+
+        .banner-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 0;
+            animation: fadeInUp 1s ease-out;
+            transition: transform 8s ease;
+        }
+
+        .banner-section:hover .banner-image {
+            transform: scale(1.05);
+        }
+
+        .banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                rgba(0,0,0,0.4) 0%, 
+                rgba(0,0,0,0.2) 40%, 
+                rgba(0,0,0,0.55) 100%);
+            z-index: 1;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        .banner-content .badge-glass {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            animation: fadeInDown 1s ease-out 0.3s both;
+        }
+
+        .banner-content h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            margin-bottom: 12px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .banner-content .lead {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+            max-width: 600px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease-out 0.7s both;
+        }
+
+        .banner-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 24px;
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+
+        .banner-buttons .btn-glass {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.35);
+            color: #fff;
+            padding: 12px 26px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .banner-buttons .btn-glass:hover {
+            background: rgba(255,255,255,0.35);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .banner-buttons .btn-solid {
+            background: #fff;
+            color: #1e293b;
+            padding: 12px 26px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .banner-buttons .btn-solid:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+            color: #1e293b;
+        }
+
+        /* Wave SVG */
+        .wave-container {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* ========== CARDS ========== */
+        .card-soft {
+            background: #fff;
+            border: none;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow: hidden;
+        }
+
+        .card-soft:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .card-soft .card-body {
+            padding: 28px;
+        }
+
+        /* ========== STATS CARD ========== */
+        .stats-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 22px 16px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .stats-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .stats-card .icon-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            transition: transform 0.3s;
+        }
+
+        .stats-card:hover .icon-circle {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .stats-card .icon-circle svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .stats-card h3 {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #344767;
+            margin-bottom: 2px;
+        }
+
+        /* ========== COUNTER ANIMATION ========== */
+        .counter-value {
+            display: inline-block;
+            animation: countUp 0.8s ease-out;
+        }
+
+        /* ========== SECTION TITLE ========== */
+        .section-title {
+            font-weight: 700;
+            font-size: 1.9rem;
+            margin-bottom: 4px;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .title-icon {
+            width: 38px;
+            height: 38px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+        }
+
+        .section-title:hover .title-icon {
+            transform: rotate(-10deg) scale(1.1);
+        }
+
+        .section-title .title-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .section-subtitle {
+            color: #67748e;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .text-gradient {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ========== BADGE ========== */
+        .badge-soft {
+            background: #f0f4ff;
+            color: #2152ff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+
+        .badge-soft:hover {
+            background: #2152ff;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        .badge-soft svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* ========== GALERI ========== */
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            height: 200px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: #fff;
+            padding: 24px 14px 12px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transform: translateY(0);
+            transition: transform 0.3s;
+        }
+
+        /* ========== GLASS PANEL ========== */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s;
+        }
+
+        .glass-panel:hover {
+            background: rgba(255, 255, 255, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+        }
+
+        /* ========== FORM ========== */
+        .form-control-soft {
+            border: 1px solid #e2e8f0;
+            border-radius: 30px;
+            padding: 12px 20px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-control-soft:focus {
+            border-color: #2152ff;
+            box-shadow: 0 0 0 3px rgba(33, 82, 255, 0.1);
+            outline: none;
+            transform: translateY(-1px);
+        }
+
+        textarea.form-control-soft {
+            border-radius: 20px;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer-section {
+            background: #fff;
+            border-radius: 24px 24px 0 0;
+            padding: 48px 24px 24px;
+            margin-top: 48px;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        /* ========== SCROLL INDICATOR ========== */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            animation: float 2s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 24px;
+            height: 24px;
+            border-right: 2px solid #fff;
+            border-bottom: 2px solid #fff;
+            transform: rotate(45deg);
+            opacity: 0.8;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .banner-section {
+                height: 65vh;
+                min-height: 400px;
+                border-radius: 16px;
+            }
+            .banner-content h1 {
+                font-size: 2.2rem;
+            }
+            .banner-content .lead {
+                font-size: 1rem;
+            }
+            .navbar-blur {
+                margin: 8px 10px;
+            }
+            .gallery-item {
+                height: 140px;
+            }
+        }
+
+        /* Loading shimmer untuk gambar */
+        .shimmer-bg {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        /* ========== FITUR (berita/PPDB/login/dll) — bahasa visual soft-UI yang sama ========== */
+        section[id], div[id="pengumuman"] { scroll-margin-top: 110px; }
+        .navbar-blur .nav-link { padding: 8px 9px !important; font-size: 0.93rem; white-space: nowrap; }
+        .hidden { display: none !important; }
+        .asset-placeholder {
+            background: var(--gradient-primary);
+            display: flex; align-items: flex-start; justify-content: center;
+        }
+        .asset-placeholder span {
+            margin-top: 18px; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.35); color: #fff; padding: 6px 16px;
+            border-radius: 30px; font-size: 0.85rem; font-weight: 500;
+        }
+        .gallery-placeholder {
+            position: absolute; inset: 0; background: var(--gradient-primary);
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.9); font-size: 0.85rem; font-weight: 500; text-align: center; padding: 12px;
+        }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 24px; }
+        .kartu {
+            background: #fff; border: none; border-radius: 20px; box-shadow: var(--card-shadow);
+            padding: 28px; display: flex; flex-direction: column; gap: 8px;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .kartu:hover { transform: translateY(-8px); box-shadow: var(--card-shadow-hover); }
+        .kartu h3 { font-size: 1.05rem; font-weight: 700; color: #344767; line-height: 1.35; }
+        .kartu p { font-size: 0.92rem; color: #67748e; }
+        .kartu .meta, .meta { font-size: 0.8rem; color: #67748e; }
+        .badge {
+            align-self: flex-start; background: #f0f4ff; color: #2152ff; padding: 6px 14px;
+            border-radius: 20px; font-size: 0.78rem; font-weight: 500;
+        }
+        .badge.pin { background: var(--gradient-primary); color: #fff; }
+        .thumb {
+            background: linear-gradient(310deg, rgba(33,82,255,0.14), rgba(33,212,253,0.14));
+            border: 2px dashed #c7d6f5; border-radius: 16px; min-height: 130px;
+            display: grid; place-items: center; color: #67748e; font-size: 0.85rem;
+            text-align: center; padding: 12px; overflow: hidden;
+        }
+        .thumb img { max-width: 100%; border-radius: 10px; display: block; }
+        .state {
+            border: 2px dashed #e2e8f0; border-radius: 20px; padding: 28px 18px;
+            text-align: center; color: #67748e; background: #fff;
+        }
+        .state.err { border-color: #f5c6c6; color: #b91c1c; background: #fff7f7; }
+        .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .btn {
+            background: var(--gradient-primary); color: #fff; border: none; cursor: pointer;
+            padding: 10px 22px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+            box-shadow: 0 4px 16px rgba(33, 82, 255, 0.3); transition: all 0.3s;
+            text-decoration: none; display: inline-block;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(33, 82, 255, 0.4); color: #fff; }
+        .btn.garis { background: #fff; color: #344767; border: 2px solid #e2e8f0; box-shadow: none; }
+        .btn.garis:hover { border-color: #2152ff; color: #2152ff; box-shadow: 0 4px 12px rgba(33,82,255,0.1); }
+        .btn.kecil { padding: 7px 16px; font-size: 0.85rem; }
+        .btn:disabled { opacity: 0.55; cursor: wait; transform: none; }
+        .field { margin-bottom: 13px; }
+        .field label { font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 5px; color: #344767; }
+        .field input, .field select, .field textarea, .toolbar input {
+            font: inherit; font-size: 0.93rem; border: 1px solid #e2e8f0; border-radius: 30px;
+            padding: 12px 20px; background: #fff; width: 100%; color: #344767; transition: all 0.3s;
+        }
+        .field textarea { border-radius: 20px; }
+        .field input:focus, .field select:focus, .field textarea:focus, .toolbar input:focus {
+            border-color: #2152ff; box-shadow: 0 0 0 3px rgba(33, 82, 255, 0.1); outline: none;
+        }
+        .toolbar input { width: auto; flex: 1; min-width: 200px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 16px; }
+        .panel {
+            background: #fff; border: none; border-radius: 20px;
+            box-shadow: var(--card-shadow); padding: 28px;
+        }
+        .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+        .tabs button {
+            border: 2px solid #e2e8f0; background: #fff; padding: 8px 16px; border-radius: 30px;
+            font-weight: 600; font-size: 0.87rem; cursor: pointer; color: #344767; transition: all 0.3s;
+        }
+        .tabs button:hover { border-color: #2152ff; color: #2152ff; }
+        .tabs button.aktif { background: var(--gradient-primary); border-color: transparent; color: #fff; box-shadow: 0 4px 16px rgba(33,82,255,0.3); }
+        .tbl-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+        th { color: #67748e; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+        .stat {
+            background: #fff; border-radius: 20px; box-shadow: var(--card-shadow);
+            padding: 22px 16px; text-align: center; transition: all 0.4s;
+        }
+        .stat:hover { transform: translateY(-6px); box-shadow: var(--card-shadow-hover); }
+        .stat b {
+            font-size: 1.8rem; font-weight: 700; display: block;
+            background: var(--gradient-primary); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .stat span { font-size: 0.83rem; color: #67748e; font-weight: 500; }
+        .notif { padding: 12px 20px; border-radius: 16px; margin-bottom: 16px; font-size: 0.92rem; display: none; }
+        .notif.ok { display: block; background: #e9f6ec; color: #14532d; border: 1px solid #bfe3c8; }
+        .notif.err { display: block; background: #fdf0f0; color: #b91c1c; border: 1px solid #f0c9c9; }
+        dialog { border: 0; border-radius: 20px; max-width: 680px; width: calc(100% - 32px); padding: 0; box-shadow: 0 24px 60px rgba(20,23,39,0.3); }
+        dialog::backdrop { background: rgba(20, 23, 39, 0.55); }
+        .dlg-body { padding: 28px; }
+        .dlg-body h3 { font-size: 1.35rem; font-weight: 700; color: #344767; margin: 10px 0 6px; }
+        .dlg-body .isi { white-space: pre-wrap; margin-top: 14px; font-size: 0.95rem; color: #344767; }
+    </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <div class="logo-slot" title="Slot logo MAK-YATASHI">LOGO<br>menyusul</div>
-    <div class="brand">MAK-YATASHI<small>MA KEJURUAN TARBIYATUSSHIBYAN</small></div>
-    <nav class="menu" aria-label="Menu utama">
-      <a href="#beranda">Beranda</a><a href="#berita">Berita</a><a href="#pengumuman">Pengumuman</a>
-      <a href="#agenda">Agenda</a><a href="#galeri">Galeri</a><a href="#ppdb">PPDB</a>
-      <a href="#cari">Cari</a><a href="#masuk" id="menu-masuk">Masuk</a>
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar navbar-expand-xl navbar-blur sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <!-- ===== LOGO SEKOLAH - BISA DIGANTI ===== -->
+                <div class="school-logo" title="Logo MAK-YATASHI menyusul">
+                    <!-- 
+                        CARA MENGGANTI LOGO:
+                        1. Ganti dengan gambar: <img src="./assets/img/logo-sekolah.png" alt="Logo">
+                        2. Atau ganti SVG di bawah ini
+                    -->
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </div>
+                MAK-YATASHI
+            </a>
+            <button class="navbar-toggler shadow-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#profil">Profil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#jurusan">Jurusan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#berita">Berita</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pengumuman">Pengumuman</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#agenda">Agenda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeri">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ppdb">PPDB</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cari">Cari</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+                    <li class="nav-item ms-2">
+                        <a href="#masuk" class="btn-gradient" id="menu-masuk">Masuk</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
     </nav>
-  </div>
-</header>
 
-<div class="hero" id="beranda">
-  <div class="wrap">
-    <h1>Selamat datang di MAK-YATASHI</h1>
-    <p>Madrasah Aliyah Kejuruan Tarbiyatusshibyan — berita, pengumuman, agenda, galeri, dan pendaftaran peserta didik baru dalam satu tempat.</p>
-    <div class="aksi">
-      <a class="btn emas" href="#ppdb">Daftar PPDB</a>
-      <a class="btn garis" href="#berita">Baca Berita</a>
-      <a class="btn garis" href="#masuk">Masuk Layanan</a>
-    </div>
-    <div class="foto-slot">Foto gedung / kegiatan MAK-YATASHI menyusul — slot gambar utama disiapkan di sini.</div>
-  </div>
-</div>
+    <!-- ==================== BANNER HERO ==================== -->
+    <section id="home" class="px-2 px-md-3">
+        <div class="banner-section">
+            <!-- Slot foto banner: aset resmi menyusul -->
+            <div class="banner-image asset-placeholder"><span>Foto banner MAK-YATASHI menyusul</span></div>
+            <div class="banner-overlay"></div>
+            <div class="banner-content">
+                <span class="badge-glass">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    Madrasah Aliyah Kejuruan Tarbiyatusshibyan
+                </span>
+                <h1>MAK-YATASHI</h1>
+                <p class="lead">Mencetak generasi unggul, kreatif, dan berdaya saing global — berita, pengumuman, agenda, galeri, dan PPDB dalam satu tempat.</p>
+                <div class="banner-buttons">
+                    <a href="#profil" class="btn-solid">Jelajahi Sekolah</a>
+                    <a href="#ppdb" class="btn-glass">Daftar PPDB</a>
+                </div>
+            </div>
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator" onclick="document.getElementById('profil').scrollIntoView({behavior:'smooth'})">
+                <span></span>
+            </div>
+            <!-- Wave SVG -->
+            <div class="wave-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 200" preserveAspectRatio="none">
+                    <path fill="#f8f9fa" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,106.7C960,117,1056,139,1152,138.7C1248,139,1344,117,1392,106.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+                </svg>
+            </div>
+        </div>
 
-<main class="wrap">
+        <!-- ==================== STATS ==================== -->
+        <div class="container" style="margin-top: -60px; position: relative; z-index: 5;">
+            <div class="row g-3">
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stats-card">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <h3 class="counter-value" id="stat-siswa">—</h3>
+                        <small class="text-muted">Siswa Aktif</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stats-card">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <h3 class="counter-value" id="stat-guru">—</h3>
+                        <small class="text-muted">Guru</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stats-card">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="counter-value" id="stat-jurusan">—</h3>
+                        <small class="text-muted">Jurusan</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stats-card">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                                <path d="M4 22h16"></path>
+                                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="counter-value" id="stat-prestasi">—</h3>
+                        <small class="text-muted">Prestasi</small>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-  <section id="berita">
-    <h2 class="judul">Berita</h2>
-    <p class="sub">Kabar dan kegiatan terbaru MAK-YATASHI.</p>
+        <!-- ==================== SAMBUTAN KEPALA SEKOLAH ==================== -->
+        <div class="container mt-5" data-aos="fade-up" data-aos-delay="200">
+            <div class="card-soft">
+                <div class="card-body d-flex align-items-center gap-4 flex-wrap">
+                    <div class="animate-float" style="flex-shrink: 0;">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold text-gradient">Sambutan Kepala Sekolah</h5>
+                        <p class="mb-1"><em>"Assalamu'alaikum Wr. Wb. MAK-YATASHI berkomitmen membentuk siswa berkarakter, kompeten, dan siap kerja. Kami terus berinovasi dalam pembelajaran berbasis industri."</em></p>
+                        <strong class="text-dark">— Kepala Madrasah</strong> <small class="text-muted">(nama &amp; foto menyusul)</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== BERITA TERBARU ==================== -->
+        <div class="container mt-5">
+            <div class="section-title" data-aos="fade-right">
+                <span class="title-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 11a9 9 0 0 1 9 9"></path>
+                        <path d="M4 4a16 16 0 0 1 16 16"></path>
+                        <circle cx="5" cy="19" r="1"></circle>
+                    </svg>
+                </span>
+                Berita Terbaru
+            </div>
+            <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Informasi dan kegiatan terkini dari MAK-YATASHI</p>
+            <div id="berita-preview"><div class="state">Memuat berita…</div></div>
+            <div class="text-center mt-4"><a href="#berita" class="btn-outline-soft">Lihat Semua Berita</a></div>
+        </div>
+
+        <!-- ==================== PENGUMUMAN ==================== -->
+        <div class="container mt-4" id="pengumuman" data-aos="fade-up" data-aos-delay="200">
+            <div class="card-soft">
+                <div class="card-body">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="title-icon animate-pulse" style="width:32px;height:32px;border-radius:8px;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg>
+                        </span>
+                        <h5 class="fw-bold mb-0">Pengumuman Terbaru</h5>
+                    </div>
+                    <div id="pengumuman-list"><div class="state">Memuat pengumuman…</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROFIL SEKOLAH ==================== -->
+    <section id="profil" class="container mt-5 pt-4">
+        <div class="section-title" data-aos="fade-right">
+            <span class="title-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+            </span>
+            Profil Sekolah
+        </div>
+        <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Mengenal lebih dekat MAK-YATASHI</p>
+
+        <div class="row g-4">
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150">
+                <div class="card-soft h-100">
+                    <div class="card-body">
+                        <h5 class="fw-bold text-gradient">Sejarah Singkat</h5>
+                        <p>MAK-YATASHI adalah Madrasah Aliyah Kejuruan Tarbiyatusshibyan. Profil dan sejarah resmi madrasah menyusul — halaman ini akan dilengkapi data resmi dari pihak sekolah.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="250">
+                <div class="card-soft h-100 text-center">
+                    <div class="card-body">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <h5 class="fw-bold">Visi</h5>
+                        <p class="text-muted small">Menjadi madrasah kejuruan unggulan yang menghasilkan lulusan kompeten, berakhlak, dan berwawasan global. <span class="text-muted">(redaksi resmi menyusul)</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="350">
+                <div class="card-soft h-100 text-center">
+                    <div class="card-body">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="6"></circle>
+                            <circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+                        <h5 class="fw-bold">Misi</h5>
+                        <p class="text-muted small">Menyelenggarakan pendidikan berbasis industri dan mengembangkan karakter siswa secara holistik. <span class="text-muted">(redaksi resmi menyusul)</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Struktur Organisasi -->
+        <div class="card-soft mt-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card-body">
+                <h5 class="fw-bold text-gradient mb-4">Struktur Organisasi</h5>
+                <div class="row g-3 text-center">
+                    <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="glass-panel p-3">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <h6 class="fw-bold">Kepala Madrasah</h6>
+                            <small class="text-muted">Nama menyusul</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="glass-panel p-3">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="8.5" cy="7" r="4"></circle>
+                            </svg>
+                            <h6 class="fw-bold">Waka Kurikulum</h6>
+                            <small class="text-muted">Nama menyusul</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="glass-panel p-3">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                            </svg>
+                            <h6 class="fw-bold">Waka Kesiswaan</h6>
+                            <small class="text-muted">Nama menyusul</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="glass-panel p-3">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <h6 class="fw-bold">Kepala Program Kejuruan</h6>
+                            <small class="text-muted">Nama menyusul</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fasilitas & Data Guru -->
+        <div class="row g-4 mt-2">
+            <div class="col-md-6" data-aos="fade-right" data-aos-delay="150">
+                <div class="card-soft h-100">
+                    <div class="card-body">
+                        <h5 class="fw-bold text-gradient">Data Guru</h5>
+                        <p>Data guru MAK-YATASHI tampil di layanan masuk setelah login. Ringkasan publik menyusul.</p>
+                        <a href="#masuk" class="badge-soft text-decoration-none">Lihat di Layanan Masuk</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6" data-aos="fade-left" data-aos-delay="150">
+                <div class="card-soft h-100">
+                    <div class="card-body">
+                        <h5 class="fw-bold text-gradient">Fasilitas</h5>
+                        <div class="d-flex flex-wrap gap-2 mt-2">
+                            <span class="badge-soft">Perpustakaan</span>
+                            <span class="badge-soft">Laboratorium</span>
+                            <span class="badge-soft">Ruang Praktik Kejuruan</span>
+                            <span class="badge-soft">Lapangan</span>
+                            <span class="badge-soft">Musholla</span>
+                            <span class="badge-soft">Kantin</span>
+                            <span class="badge-soft">Detail fasilitas menyusul</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== JURUSAN ==================== -->
+    <section id="jurusan" class="container mt-5 pt-4">
+        <div class="section-title" data-aos="fade-right">
+            <span class="title-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </span>
+            Jurusan
+        </div>
+        <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Pilihan program keahlian unggulan di MAK-YATASHI</p>
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+                <div class="card-soft text-center h-100">
+                    <div class="card-body">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                        <h5 class="fw-bold">Program Kejuruan</h5>
+                        <p class="text-muted small">Nama program, kurikulum, dan foto praktik resmi menyusul dari pihak madrasah.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="250">
+                <div class="card-soft text-center h-100">
+                    <div class="card-body">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
+                            <rect x="2" y="6" width="20" height="12" rx="2" ry="2"></rect>
+                            <circle cx="7" cy="12" r="2"></circle>
+                            <circle cx="17" cy="12" r="2"></circle>
+                        </svg>
+                        <h5 class="fw-bold">Program Kejuruan</h5>
+                        <p class="text-muted small">Nama program, kurikulum, dan foto praktik resmi menyusul dari pihak madrasah.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="350">
+                <div class="card-soft text-center h-100">
+                    <div class="card-body">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                        </svg>
+                        <h5 class="fw-bold">Program Kejuruan</h5>
+                        <p class="text-muted small">Nama program, kurikulum, dan foto praktik resmi menyusul dari pihak madrasah.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BERITA & PENGUMUMAN ==================== -->
+    <section id="berita" class="container mt-5 pt-4">
+        <div class="section-title" data-aos="fade-right">
+            <span class="title-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            </span>
+            Berita &amp; Pengumuman
+        </div>
+        <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Kabar dan kegiatan terbaru MAK-YATASHI — cari, baca, dan jelajahi arsipnya</p>
     <div class="toolbar">
       <input id="berita-cari" type="search" placeholder="Cari judul berita…" aria-label="Cari berita">
       <button class="btn kecil" id="berita-cari-btn" type="button">Cari</button>
@@ -120,32 +1215,76 @@ footer .bawah{border-top:1px solid rgba(255,255,255,.2);margin-top:26px;padding-
     <div id="berita-list"><div class="state">Memuat berita…</div></div>
     <div class="toolbar" style="margin-top:16px">
       <button class="btn kecil garis" id="berita-prev" type="button">← Sebelumnya</button>
-      <span id="berita-info" class="meta" style="color:var(--redup);font-size:.88rem"></span>
+      <span id="berita-info" class="meta" class="meta"></span>
       <button class="btn kecil garis" id="berita-next" type="button">Berikutnya →</button>
     </div>
-  </section>
+      </section>
 
-  <section id="pengumuman">
-    <h2 class="judul">Pengumuman</h2>
-    <p class="sub">Pengumuman resmi untuk siswa, guru, dan orang tua.</p>
-    <div id="pengumuman-list"><div class="state">Memuat pengumuman…</div></div>
-  </section>
+    <!-- ==================== GALERI ==================== -->
+    <section id="galeri" class="container mt-5 pt-4">
+        <div class="section-title" data-aos="fade-right">
+            <span class="title-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+            </span>
+            Galeri
+        </div>
+        <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Album foto dan video kegiatan sekolah — aset foto menyusul, slotnya sudah disiapkan</p>
+        <div id="galeri-list">
+            <div class="row g-3">
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">Foto Kegiatan Belajar menyusul</div>
+                        <div class="gallery-overlay">Kegiatan Belajar</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">Foto Praktik Kejuruan menyusul</div>
+                        <div class="gallery-overlay">Praktik Kejuruan</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">Foto Seminar &amp; Workshop menyusul</div>
+                        <div class="gallery-overlay">Seminar &amp; Workshop</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">Foto Kegiatan Sekolah menyusul</div>
+                        <div class="gallery-overlay">Kegiatan Sekolah</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <section id="agenda">
-    <h2 class="judul">Agenda</h2>
-    <p class="sub">Jadwal kegiatan MAK-YATASHI.</p>
+
+    <!-- ==================== AGENDA ==================== -->
+    <section id="agenda" class="container mt-5 pt-4">
+        <div class="section-title" data-aos="fade-right">
+            <span class="title-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </span>
+            Agenda
+        </div>
+        <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Jadwal kegiatan MAK-YATASHI</p>
     <div id="agenda-list"><div class="state">Memuat agenda…</div></div>
-  </section>
+      </section>
 
-  <section id="galeri">
-    <h2 class="judul">Galeri</h2>
-    <p class="sub">Dokumentasi kegiatan. Aset foto menyusul — slotnya sudah disiapkan.</p>
-    <div id="galeri-list"><div class="state">Memuat galeri…</div></div>
-  </section>
-
-  <section id="ppdb">
-    <h2 class="judul">PPDB — Pendaftaran Peserta Didik Baru</h2>
-    <p class="sub">Isi formulir pendaftaran, simpan nomor pendaftaranmu, lalu cek statusnya kapan saja.</p>
+    <!-- ==================== PPDB ==================== -->
+    <section id="ppdb" class="container mt-5 pt-4">
+        <div class="section-title" data-aos="fade-right">
+            <span class="title-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+            </span>
+            PPDB — Pendaftaran Peserta Didik Baru
+        </div>
+        <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Isi formulir pendaftaran, simpan nomor pendaftaranmu, lalu cek statusnya kapan saja</p>
     <div class="notif" id="ppdb-notif" role="status"></div>
     <div class="panel">
       <form id="ppdb-form">
@@ -166,28 +1305,40 @@ footer .bawah{border-top:1px solid rgba(255,255,255,.2);margin-top:26px;padding-
       </form>
     </div>
     <div class="panel" style="margin-top:16px">
-      <h3 style="margin-bottom:10px;color:var(--hijau)">Cek Status Pendaftaran</h3>
+      <h3 class="fw-bold text-gradient" style="margin-bottom:10px">Cek Status Pendaftaran</h3>
       <div class="toolbar" style="margin:0">
         <input id="ppdb-no" placeholder="Nomor pendaftaran, contoh PPDB123456" aria-label="Nomor pendaftaran">
         <button class="btn kecil" id="ppdb-cek" type="button">Cek Status</button>
       </div>
       <div id="ppdb-hasil" style="margin-top:12px"></div>
     </div>
-  </section>
+      </section>
 
-  <section id="cari">
-    <h2 class="judul">Pencarian</h2>
-    <p class="sub">Cari berita dan nama warga MAK-YATASHI.</p>
+    <!-- ==================== CARI ==================== -->
+    <section id="cari" class="container mt-5 pt-4">
+        <div class="section-title" data-aos="fade-right">
+            <span class="title-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            Pencarian
+        </div>
+        <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Cari berita dan nama warga MAK-YATASHI</p>
     <div class="toolbar">
       <input id="search-q" type="search" placeholder="Kata kunci…" aria-label="Kata kunci pencarian">
       <button class="btn kecil" id="search-btn" type="button">Cari</button>
     </div>
     <div id="search-hasil"></div>
-  </section>
+      </section>
 
-  <section id="masuk">
-    <h2 class="judul">Layanan Masuk</h2>
-    <p class="sub">Untuk guru, siswa, dan admin MAK-YATASHI: dashboard, data guru &amp; siswa, perpustakaan, absensi, notifikasi, dan pesan.</p>
+    <!-- ==================== MASUK ==================== -->
+    <section id="masuk" class="container mt-5 pt-4">
+        <div class="section-title" data-aos="fade-right">
+            <span class="title-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+            </span>
+            Layanan Masuk
+        </div>
+        <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Untuk guru, siswa, dan admin MAK-YATASHI: dashboard, data guru &amp; siswa, perpustakaan, absensi, notifikasi, dan pesan</p>
     <div class="notif" id="auth-notif" role="status"></div>
 
     <div class="panel" id="login-panel" style="max-width:440px">
@@ -207,42 +1358,230 @@ footer .bawah{border-top:1px solid rgba(255,255,255,.2);margin-top:26px;padding-
       <div class="tabs" id="app-tabs" role="tablist"></div>
       <div id="app-isi"></div>
     </div>
-  </section>
+      </section>
 
-</main>
+    <!-- ==================== KONTAK ==================== -->
+    <section id="kontak" class="container mt-5 pt-4">
+        <div class="section-title" data-aos="fade-right">
+            <span class="title-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+            </span>
+            Kontak Kami
+        </div>
+        <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Hubungi MAK-YATASHI untuk informasi lebih lanjut</p>
+        <div class="row g-4">
+            <div class="col-lg-5" data-aos="fade-right" data-aos-delay="150">
+                <div class="card-soft h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start gap-3 mb-3">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <div>
+                                <strong>Alamat</strong>
+                                <p class="text-muted mb-0 small">Alamat resmi menyusul</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3 mb-3">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            <div>
+                                <strong>WhatsApp</strong>
+                                <p class="text-muted mb-0 small">Nomor WhatsApp resmi menyusul</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <div>
+                                <strong>Email</strong>
+                                <p class="text-muted mb-0 small">Email resmi menyusul</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-5 glass-panel text-center">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <p class="text-muted small mb-0">Peta lokasi menyusul</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7" data-aos="fade-left" data-aos-delay="150">
+                <div class="card-soft h-100">
+                    <div class="card-body">
+                        <h5 class="fw-bold text-gradient mb-3">Layanan Cepat</h5>
+                        <p class="text-muted small">Form kontak aktif menyusul. Sementara itu, gunakan layanan berikut:</p>
+                        <div class="d-flex flex-column gap-2">
+                            <a href="#ppdb" class="btn-gradient text-center">Daftar PPDB</a>
+                            <a href="#masuk" class="btn-outline-soft text-center">Masuk Layanan</a>
+                            <a href="#berita" class="btn-outline-soft text-center">Baca Berita</a>
+                            <a href="#agenda" class="btn-outline-soft text-center">Lihat Agenda</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<footer>
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <h4>MAK-YATASHI</h4>
-        <p style="font-size:.92rem">Madrasah Aliyah Kejuruan Tarbiyatusshibyan. Logo dan foto resmi menyusul.</p>
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer-section mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-5 mb-4">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <!-- ===== LOGO FOOTER - BISA DIGANTI ===== -->
+                        <div class="footer-logo">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h6 class="text-gradient fw-bold mb-0">MAK-YATASHI</h6>
+                            <small class="text-muted">Madrasah Aliyah Kejuruan Tarbiyatusshibyan</small>
+                        </div>
+                    </div>
+                    <p class="text-muted small">Mencetak generasi unggul, kreatif, dan berdaya saing global. Logo dan foto resmi menyusul.</p>
+                    <div class="d-flex gap-3 mt-2">
+                        <a href="#" class="text-muted" style="font-size:1.3rem; transition: color 0.3s;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-muted" style="font-size:1.3rem; transition: color 0.3s;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-muted" style="font-size:1.3rem; transition: color 0.3s;"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6 class="text-gradient fw-bold">Link Cepat</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-1"><a href="#profil" class="text-muted text-decoration-none">Profil Sekolah</a></li>
+                        <li class="mb-1"><a href="#jurusan" class="text-muted text-decoration-none">Jurusan</a></li>
+                        <li class="mb-1"><a href="#berita" class="text-muted text-decoration-none">Berita</a></li>
+                        <li class="mb-1"><a href="#galeri" class="text-muted text-decoration-none">Galeri</a></li>
+                        <li class="mb-1"><a href="#pengumuman" class="text-muted text-decoration-none">Pengumuman</a></li>
+                        <li class="mb-1"><a href="#agenda" class="text-muted text-decoration-none">Agenda</a></li>
+                        <li class="mb-1"><a href="#ppdb" class="text-muted text-decoration-none">PPDB</a></li>
+                        <li class="mb-1"><a href="#masuk" class="text-muted text-decoration-none">Masuk</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="text-gradient fw-bold">Kontak</h6>
+                    <p class="text-muted small mb-1"><i class="fas fa-phone me-2"></i>Telepon resmi menyusul</p>
+                    <p class="text-muted small mb-1"><i class="fas fa-envelope me-2"></i>Email resmi menyusul</p>
+                    <p class="text-muted small mb-0"><i class="fas fa-map-marker-alt me-2"></i>Alamat resmi menyusul</p>
+                </div>
+            </div>
+            <hr class="text-muted my-3">
+            <p class="text-center text-muted small mb-0">&copy; <span id="tahun"></span> MAK-YATASHI — Madrasah Aliyah Kejuruan Tarbiyatusshibyan. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Detail berita -->
+    <dialog id="detail-dialog" aria-labelledby="dlg-judul">
+      <div class="dlg-body">
+        <span class="badge" id="dlg-badge">Berita</span>
+        <h3 id="dlg-judul"></h3>
+        <div class="meta" id="dlg-meta" class="meta"></div>
+        <div class="thumb" id="dlg-thumb" style="margin-top:14px">Foto berita menyusul</div>
+        <div class="isi" id="dlg-isi"></div>
+        <div style="margin-top:20px;text-align:right"><button class="btn kecil" id="dlg-tutup" type="button">Tutup</button></div>
       </div>
-      <div>
-        <h4>Menu</h4>
-        <a href="#berita">Berita</a><a href="#pengumuman">Pengumuman</a><a href="#agenda">Agenda</a>
-        <a href="#galeri">Galeri</a><a href="#ppdb">PPDB</a><a href="#masuk">Masuk</a>
-      </div>
-      <div>
-        <h4>Layanan</h4>
-        <a href="/dashboard">Dashboard</a><a href="/docs">Dokumentasi API</a><a href="/health">Status Server</a>
-      </div>
-    </div>
-    <div class="bawah">© <span id="tahun"></span> MAK-YATASHI — MA Kejuruan Tarbiyatusshibyan</div>
-  </div>
-</footer>
+    </dialog>
 
-<dialog id="detail-dialog" aria-labelledby="dlg-judul">
-  <div class="dlg-body">
-    <span class="badge" id="dlg-badge">Berita</span>
-    <h3 id="dlg-judul"></h3>
-    <div class="meta" id="dlg-meta" style="color:var(--redup);font-size:.85rem"></div>
-    <div class="thumb" id="dlg-thumb" style="margin-top:14px">Foto berita menyusul</div>
-    <div class="isi" id="dlg-isi"></div>
-    <div style="margin-top:20px;text-align:right"><button class="btn kecil" id="dlg-tutup" type="button">Tutup</button></div>
-  </div>
-</dialog>
+    <!-- ==================== SCRIPTS ==================== -->
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inisialisasi AOS
+        if (window.AOS) AOS.init({
+            duration: 800,
+            once: false,
+            mirror: false,
+            offset: 100,
+        });
 
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                const target = href.length > 1 ? document.querySelector(href) : null;
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    const navbarCollapse = document.getElementById('navbarNav');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                    }
+                }
+            });
+        });
+
+        // Counter Animation
+        function animateCounter(el) {
+            const target = parseInt(el.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+
+            const updateCounter = () => {
+                current += step;
+                if (current < target) {
+                    el.textContent = Math.floor(current).toLocaleString();
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    el.textContent = target.toLocaleString();
+                }
+            };
+            updateCounter();
+        }
+
+        // Intersection Observer untuk counter
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.counter-value');
+                    counters.forEach(counter => {
+                        if (counter.dataset.target && counter.textContent === '0') {
+                            animateCounter(counter);
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        // Amati stats container
+        const statsContainer = document.querySelector('.container .row.g-3');
+        if (statsContainer) {
+            counterObserver.observe(statsContainer);
+        }
+
+        // Navbar active link update on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
 <script>
 'use strict';
 const API = '/api';
@@ -338,10 +1677,14 @@ async function muatBerita() {
     $('berita-info').textContent = list.length ? ('Halaman ' + beritaPage + ' dari ' + beritaTotalPages + ' · ' + (meta.total || list.length) + ' berita') : '';
     $('berita-prev').disabled = beritaPage <= 1;
     $('berita-next').disabled = beritaPage >= beritaTotalPages;
-    if (!list.length) { pesanState(wadah, 'Belum ada berita yang diterbitkan.'); return; }
+    if (!list.length) { pesanState(wadah, 'Belum ada berita yang diterbitkan.'); pesanState($('berita-preview'), 'Belum ada berita yang diterbitkan.'); return; }
     const grid = el('div', 'grid'); grid.append(...list.map(kartuBerita));
     wadah.replaceChildren(grid);
-  } catch (e) { pesanState(wadah, e.message, true); $('berita-info').textContent = ''; }
+    if (beritaPage === 1 && !beritaModeCari) {
+      const prev = el('div', 'grid'); prev.append(...list.slice(0, 3).map(kartuBerita));
+      $('berita-preview').replaceChildren(prev);
+    }
+  } catch (e) { pesanState(wadah, e.message, true); pesanState($('berita-preview'), e.message, true); $('berita-info').textContent = ''; }
 }
 $('berita-prev').addEventListener('click', () => { if (beritaPage > 1) { beritaPage--; muatBerita(); } });
 $('berita-next').addEventListener('click', () => { if (beritaPage < beritaTotalPages) { beritaPage++; muatBerita(); } });
@@ -516,7 +1859,7 @@ function setMasuk(user) {
   $('menu-masuk').textContent = user ? 'Layanan' : 'Masuk';
   if (user) {
     $('siapa').textContent = 'Halo, ' + (user.nama_lengkap || user.username || user.email || 'Pengguna');
-    bangunTabs(); bukaTab('ringkasan');
+    bangunTabs(); bukaTab('ringkasan'); if (typeof muatStatistik === 'function') muatStatistik();
   }
 }
 function bangunTabs() {
@@ -743,7 +2086,21 @@ $('logout-btn').addEventListener('click', () => {
 })();
 
 $('tahun').textContent = new Date().getFullYear();
-muatBerita(); muatPengumuman(); muatAgenda(); muatGaleri();
+/* ---------- Statistik hero: dari API bila tersedia, selain itu "—" ---------- */
+async function muatStatistik() {
+  if (!sessionStorage.getItem('makyatashi_token')) return;
+  try {
+    const d = (await ambil('/dashboard/admin')).data || {};
+    [['stat-siswa', d.totalSiswa], ['stat-guru', d.totalGuru]].forEach(([id, nilai]) => {
+      if (nilai == null) return;
+      const n = $(id); n.dataset.target = nilai; n.textContent = '0';
+      if (typeof animateCounter === 'function') animateCounter(n);
+      else n.textContent = Number(nilai).toLocaleString('id-ID');
+    });
+  } catch (e) { /* tetap "—" */ }
+}
+
+muatBerita(); muatPengumuman(); muatAgenda(); muatGaleri(); muatStatistik();
 </script>
 </body>
 </html>
