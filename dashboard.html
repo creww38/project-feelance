@@ -423,6 +423,24 @@
             aspect-ratio: 4 / 3;
             animation: fadeInUp 1s ease-out 0.4s both;
         }
+
+        /* Slideshow banner */
+        .banner-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+        .banner-slide.active { opacity: 1; pointer-events: auto; }
+        .banner-slide img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 36%; filter: brightness(1.04) saturate(1.05); }
+        .banner-slide:first-child img { object-position: 58% 32%; }
+        .slide-btn {
+            position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+            width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer;
+            background: rgba(20,23,39,.55); color: #fff; font-size: 20px; line-height: 1;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .slide-btn:hover { background: rgba(20,23,39,.8); }
+        .slide-prev { left: 12px; } .slide-next { right: 12px; }
+        .slide-dots { position: absolute; right: 16px; bottom: 16px; z-index: 4; display: flex; gap: 7px; }
+        .slide-dot { width: 9px; height: 9px; border-radius: 50%; border: none; padding: 0; cursor: pointer; background: rgba(255,255,255,.55); }
+        .slide-dot.active { background: #fff; transform: scale(1.25); }
+        @media (prefers-reduced-motion: reduce) { .banner-slide { transition: none; } }
         .banner-image {
             width: 100%;
             height: 100%;
@@ -860,10 +878,63 @@
                     <a href="#ppdb" class="btn-glass">Daftar PPDB</a>
                 </div>
             </div>
-            <div class="banner-photo">
-                <img class="banner-image" src="/public/assets/hero-prestasi.webp" alt="Siswi MAK-YATASHI memegang piala dan medali prestasi" fetchpriority="high">
-                <span class="banner-caption">Siswa Berprestasi MAK-YATASHI</span>
+            <div class="banner-photo" id="banner-slideshow" aria-roledescription="carousel" aria-label="Foto siswa MAK-YATASHI">
+                <div class="banner-slide active">
+                    <img src="/public/assets/hero-prestasi.webp" alt="Dua siswi MAK-YATASHI memegang piala dan medali prestasi" fetchpriority="high">
+                    <span class="banner-caption">Siswa Berprestasi</span>
+                </div>
+                <div class="banner-slide">
+                    <img src="/public/assets/galeri-belajar-bersama.webp" alt="Dua siswi MAK-YATASHI membaca buku bersama" loading="lazy">
+                    <span class="banner-caption">Belajar Bersama</span>
+                </div>
+                <div class="banner-slide">
+                    <img src="/public/assets/galeri-prestasi-putra.webp" alt="Siswa MAK-YATASHI mengangkat piala prestasi" loading="lazy">
+                    <span class="banner-caption">Prestasi Siswa</span>
+                </div>
+                <div class="banner-slide">
+                    <img src="/public/assets/galeri-berangkat.webp" alt="Siswi MAK-YATASHI membawa tas ransel berangkat sekolah" loading="lazy">
+                    <span class="banner-caption">Berangkat Sekolah</span>
+                </div>
+                <button class="slide-btn slide-prev" type="button" aria-label="Foto sebelumnya">&#8249;</button>
+                <button class="slide-btn slide-next" type="button" aria-label="Foto berikutnya">&#8250;</button>
+                <div class="slide-dots" role="tablist" aria-label="Pilih foto"></div>
             </div>
+            <script>
+            (function () {
+                var box = document.getElementById('banner-slideshow');
+                if (!box) return;
+                var slides = box.querySelectorAll('.banner-slide');
+                var dotsBox = box.querySelector('.slide-dots');
+                var i = 0, timer = null;
+                var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                slides.forEach(function (_, n) {
+                    var d = document.createElement('button');
+                    d.className = 'slide-dot' + (n === 0 ? ' active' : '');
+                    d.type = 'button';
+                    d.setAttribute('aria-label', 'Foto ' + (n + 1));
+                    d.addEventListener('click', function () { go(n); restart(); });
+                    dotsBox.appendChild(d);
+                });
+                var dots = dotsBox.children;
+                function go(n) {
+                    slides[i].classList.remove('active'); dots[i].classList.remove('active');
+                    i = (n + slides.length) % slides.length;
+                    slides[i].classList.add('active'); dots[i].classList.add('active');
+                }
+                function restart() {
+                    if (reduced) return;
+                    clearInterval(timer);
+                    timer = setInterval(function () { go(i + 1); }, 4500);
+                }
+                box.querySelector('.slide-prev').addEventListener('click', function () { go(i - 1); restart(); });
+                box.querySelector('.slide-next').addEventListener('click', function () { go(i + 1); restart(); });
+                box.addEventListener('mouseenter', function () { clearInterval(timer); });
+                box.addEventListener('mouseleave', restart);
+                box.addEventListener('touchstart', function () { clearInterval(timer); }, { passive: true });
+                box.addEventListener('touchend', restart, { passive: true });
+                restart();
+            })();
+            </script>
         </div>
 
         <!-- ==================== STATS ==================== -->
