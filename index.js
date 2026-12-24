@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const fs = require('fs');
 const crypto = require('crypto');
 const { createClient } = require('@supabase/supabase-js');
 const jwt = require('jsonwebtoken');
@@ -59,6 +60,18 @@ const limitLogin = rateLimit({ windowMs: 15 * 60 * 1000, max: 10, skipSuccessful
 const limitKetat = rateLimit({ windowMs: 60 * 60 * 1000, max: 30, standardHeaders: true, legacyHeaders: false, message: { status: 'error', message: 'Terlalu banyak permintaan, coba lagi nanti' } });
 app.use('/api', limitUmum);
 
+// Aset gambar disimpan sebagai .b64 (push GitHub via API teks) dan didekode saat disajikan.
+app.get('/public/assets/:file', (req, res, next) => {
+  const file = req.params.file;
+  if (!/^[a-z0-9-]+\.(webp|png)$/.test(file)) return next();
+  const b64Path = path.join(__dirname, 'public', 'assets', file + '.b64');
+  fs.readFile(b64Path, 'utf8', (err, data) => {
+    if (err) return next();
+    res.setHeader('Content-Type', file.endsWith('.png') ? 'image/png' : 'image/webp');
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    res.send(Buffer.from(data.trim(), 'base64'));
+  });
+});
 // Serve static files from public folder
 app.use('/public', express.static(path.join(__dirname, 'public'), { dotfiles: 'deny', index: false }));
 

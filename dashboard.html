@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MAK-YATASHI — Madrasah Aliyah Kejuruan Tarbiyatusshibyan</title>
+    <link rel="icon" type="image/png" href="/public/assets/favicon.png">
     <meta name="description" content="Website resmi MAK-YATASHI: berita, pengumuman, agenda, galeri, PPDB, dan layanan sekolah.">
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -837,17 +838,7 @@
         <div class="container-fluid">
             <a class="navbar-brand" href="#">
                 <!-- ===== LOGO SEKOLAH - BISA DIGANTI ===== -->
-                <div class="school-logo" title="Logo MAK-YATASHI menyusul">
-                    <!-- 
-                        CARA MENGGANTI LOGO:
-                        1. Ganti dengan gambar: <img src="./assets/img/logo-sekolah.png" alt="Logo">
-                        2. Atau ganti SVG di bawah ini
-                    -->
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                    </svg>
-                </div>
+                <div class="school-logo" title="Logo MAK-YATASHI"><img src="/public/assets/logo-mak-yatashi.png" alt="Logo MAK-YATASHI Tarbiyatusshibyan"></div>
                 MAK-YATASHI
             </a>
             <button class="navbar-toggler shadow-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -877,7 +868,7 @@
     <section id="home" class="px-2 px-md-3">
         <div class="banner-section">
             <!-- Slot foto banner: aset resmi menyusul -->
-            <div class="banner-image asset-placeholder"><span>Foto banner MAK-YATASHI menyusul</span></div>
+            <img class="banner-image" src="/public/assets/hero-prestasi.webp" alt="Siswi MAK-YATASHI memegang piala dan medali prestasi" fetchpriority="high">
             <div class="banner-overlay"></div>
             <div class="banner-content">
                 <span class="badge-glass">
@@ -1038,6 +1029,7 @@
             <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150">
                 <div class="card-soft h-100">
                     <div class="card-body">
+                        <img src="/public/assets/profil-belajar.webp" alt="Siswa dan siswi MAK-YATASHI belajar bersama" loading="lazy" style="width:100%;border-radius:16px;margin-bottom:16px;object-fit:cover">
                         <h5 class="fw-bold text-gradient">Sejarah Singkat</h5>
                         <p>MAK-YATASHI adalah Madrasah Aliyah Kejuruan Tarbiyatusshibyan. Profil dan sejarah resmi madrasah menyusul — halaman ini akan dilengkapi data resmi dari pihak sekolah.</p>
                     </div>
@@ -1170,8 +1162,9 @@
                             <line x1="8" y1="21" x2="16" y2="21"></line>
                             <line x1="12" y1="17" x2="12" y2="21"></line>
                         </svg>
+                        <img src="/public/assets/jurusan-1.webp" alt="Siswi MAK-YATASHI memegang buku" loading="lazy" style="width:100%;height:180px;object-fit:cover;object-position:center 30%;border-radius:16px;margin-bottom:16px">
                         <h5 class="fw-bold">Program Kejuruan</h5>
-                        <p class="text-muted small">Nama program, kurikulum, dan foto praktik resmi menyusul dari pihak madrasah.</p>
+                        <p class="text-muted small">Nama program dan kurikulum resmi menyusul dari pihak madrasah.</p>
                     </div>
                 </div>
             </div>
@@ -1183,8 +1176,9 @@
                             <circle cx="7" cy="12" r="2"></circle>
                             <circle cx="17" cy="12" r="2"></circle>
                         </svg>
+                        <img src="/public/assets/jurusan-2.webp" alt="Siswa MAK-YATASHI memegang buku sains" loading="lazy" style="width:100%;height:180px;object-fit:cover;object-position:center 30%;border-radius:16px;margin-bottom:16px">
                         <h5 class="fw-bold">Program Kejuruan</h5>
-                        <p class="text-muted small">Nama program, kurikulum, dan foto praktik resmi menyusul dari pihak madrasah.</p>
+                        <p class="text-muted small">Nama program dan kurikulum resmi menyusul dari pihak madrasah.</p>
                     </div>
                 </div>
             </div>
@@ -1194,8 +1188,9 @@
                         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
                             <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
                         </svg>
+                        <img src="/public/assets/jurusan-3.webp" alt="Siswa MAK-YATASHI menyambut dengan tangan terulur" loading="lazy" style="width:100%;height:180px;object-fit:cover;object-position:center 30%;border-radius:16px;margin-bottom:16px">
                         <h5 class="fw-bold">Program Kejuruan</h5>
-                        <p class="text-muted small">Nama program, kurikulum, dan foto praktik resmi menyusul dari pihak madrasah.</p>
+                        <p class="text-muted small">Nama program dan kurikulum resmi menyusul dari pihak madrasah.</p>
                     </div>
                 </div>
             </div>
@@ -1236,34 +1231,58 @@
             </span>
             Galeri
         </div>
-        <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Album foto dan video kegiatan sekolah — aset foto menyusul, slotnya sudah disiapkan</p>
+        <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Album foto siswa dan kegiatan MAK-YATASHI</p>
         <div id="galeri-list">
             <div class="row g-3">
                 <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
                     <div class="gallery-item">
-                        <div class="gallery-placeholder">Foto Kegiatan Belajar menyusul</div>
-                        <div class="gallery-overlay">Kegiatan Belajar</div>
+                        <img src="/public/assets/galeri-prestasi-putri.webp" alt="Dua siswi MAK-YATASHI memegang piala prestasi" loading="lazy">
+                        <div class="gallery-overlay">Prestasi Siswi</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="gallery-item">
+                        <img src="/public/assets/galeri-belajar-bersama.webp" alt="Dua siswi MAK-YATASHI membaca buku bersama" loading="lazy">
+                        <div class="gallery-overlay">Belajar Bersama</div>
                     </div>
                 </div>
                 <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
                     <div class="gallery-item">
-                        <div class="gallery-placeholder">Foto Praktik Kejuruan menyusul</div>
-                        <div class="gallery-overlay">Praktik Kejuruan</div>
+                        <img src="/public/assets/galeri-prestasi-putra.webp" alt="Siswa MAK-YATASHI mengangkat piala prestasi" loading="lazy">
+                        <div class="gallery-overlay">Prestasi Siswa</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="250">
+                    <div class="gallery-item">
+                        <img src="/public/assets/galeri-siswa-1.webp" alt="Siswi MAK-YATASHI berpose di koridor madrasah" loading="lazy">
+                        <div class="gallery-overlay">Siswa MAK-YATASHI</div>
                     </div>
                 </div>
                 <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
                     <div class="gallery-item">
-                        <div class="gallery-placeholder">Foto Seminar &amp; Workshop menyusul</div>
-                        <div class="gallery-overlay">Seminar &amp; Workshop</div>
+                        <img src="/public/assets/galeri-siswa-2.webp" alt="Siswi MAK-YATASHI berpose dengan tangan menunjuk ke atas" loading="lazy">
+                        <div class="gallery-overlay">Siswa MAK-YATASHI</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="350">
+                    <div class="gallery-item">
+                        <img src="/public/assets/galeri-siswa-3.webp" alt="Siswa MAK-YATASHI berpose di koridor madrasah" loading="lazy">
+                        <div class="gallery-overlay">Siswa MAK-YATASHI</div>
                     </div>
                 </div>
                 <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="400">
                     <div class="gallery-item">
-                        <div class="gallery-placeholder">Foto Kegiatan Sekolah menyusul</div>
-                        <div class="gallery-overlay">Kegiatan Sekolah</div>
+                        <img src="/public/assets/galeri-berangkat.webp" alt="Siswi MAK-YATASHI membawa tas ransel di koridor" loading="lazy">
+                        <div class="gallery-overlay">Berangkat Sekolah</div>
                     </div>
                 </div>
-            </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="450">
+                    <div class="gallery-item">
+                        <img src="/public/assets/galeri-siswa-4.webp" alt="Siswi MAK-YATASHI berpose di koridor madrasah" loading="lazy">
+                        <div class="gallery-overlay">Siswa MAK-YATASHI</div>
+                    </div>
+                </div>
+                </div>
         </div>
     </section>
 
@@ -1454,7 +1473,7 @@
                             <small class="text-muted">Madrasah Aliyah Kejuruan Tarbiyatusshibyan</small>
                         </div>
                     </div>
-                    <p class="text-muted small">Mencetak generasi unggul, kreatif, dan berdaya saing global. Logo dan foto resmi menyusul.</p>
+                    <p class="text-muted small">Mencetak generasi unggul, kreatif, dan berdaya saing global.</p>
                     <div class="d-flex gap-3 mt-2">
                         <a href="#" class="text-muted" style="font-size:1.3rem; transition: color 0.3s;"><i class="fab fa-facebook"></i></a>
                         <a href="#" class="text-muted" style="font-size:1.3rem; transition: color 0.3s;"><i class="fab fa-instagram"></i></a>
@@ -1636,9 +1655,9 @@ function kartuBerita(item) {
   const thumb = el('div', 'thumb');
   if (item.gambar) {
     const img = el('img'); img.src = item.gambar; img.alt = item.judul || 'Foto berita'; img.loading = 'lazy';
-    img.onerror = () => { thumb.replaceChildren(document.createTextNode('Foto berita menyusul')); };
+    img.onerror = () => { thumb.innerHTML = '<img src="/public/assets/galeri-belajar-bersama.webp" alt="Siswa MAK-YATASHI belajar bersama" loading="lazy">'; };
     thumb.replaceChildren(img);
-  } else thumb.textContent = 'Foto berita menyusul';
+  } else thumb.innerHTML = '<img src="/public/assets/galeri-belajar-bersama.webp" alt="Siswa MAK-YATASHI belajar bersama" loading="lazy">';
   card.append(thumb, el('span', 'badge', 'Berita'), el('h3', null, item.judul || '(tanpa judul)'));
   if (item.ringkasan) card.append(el('p', null, item.ringkasan));
   card.append(el('div', 'meta', tgl(item.published_at || item.created_at)));
@@ -1652,10 +1671,10 @@ async function bukaBerita(item) {
   $('dlg-judul').textContent = item.judul || '(tanpa judul)';
   $('dlg-meta').textContent = tgl(item.published_at || item.created_at);
   $('dlg-isi').textContent = 'Memuat isi berita…';
-  const thumb = $('dlg-thumb'); thumb.textContent = 'Foto berita menyusul';
+  const thumb = $('dlg-thumb'); thumb.innerHTML = '<img src="/public/assets/galeri-belajar-bersama.webp" alt="Siswa MAK-YATASHI belajar bersama" loading="lazy">';
   if (item.gambar) {
     const img = el('img'); img.src = item.gambar; img.alt = item.judul || 'Foto berita';
-    img.onerror = () => { thumb.textContent = 'Foto berita menyusul'; };
+    img.onerror = () => { thumb.innerHTML = '<img src="/public/assets/galeri-belajar-bersama.webp" alt="Siswa MAK-YATASHI belajar bersama" loading="lazy">'; };
     thumb.replaceChildren(img);
   }
   if (!dlg.open) dlg.showModal();
