@@ -8,7 +8,7 @@
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Inter -->
-    <link href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700,800" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- AOS Animation Library -->
@@ -16,9 +16,9 @@
     <style>
         :root {
             --bs-body-font-family: 'Inter', sans-serif;
-            --gradient-primary: linear-gradient(310deg, #2152ff, #21d4fd);
+            --gradient-primary: linear-gradient(310deg, #166534, #166534);
             --gradient-dark: linear-gradient(310deg, #141727, #3a416f);
-            --soft-bg: #f8f9fa;
+            --soft-bg: #faf8f3;
             --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
             --card-shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.08);
         }
@@ -259,7 +259,7 @@
             border-radius: 10px;
             font-weight: 600;
             transition: all 0.3s;
-            box-shadow: 0 4px 16px rgba(33, 82, 255, 0.3);
+            box-shadow: 0 4px 16px rgba(22, 101, 52, 0.3);
             text-decoration: none;
             display: inline-block;
             position: relative;
@@ -283,7 +283,7 @@
 
         .btn-gradient:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(33, 82, 255, 0.4);
+            box-shadow: 0 8px 24px rgba(22, 101, 52, 0.4);
         }
 
         .btn-outline-soft {
@@ -299,9 +299,9 @@
         }
 
         .btn-outline-soft:hover {
-            border-color: #2152ff;
-            color: #2152ff;
-            box-shadow: 0 4px 12px rgba(33, 82, 255, 0.1);
+            border-color: #166534;
+            color: #166534;
+            box-shadow: 0 4px 12px rgba(22, 101, 52, 0.1);
             transform: translateY(-2px);
         }
 
@@ -562,8 +562,8 @@
 
         /* ========== BADGE ========== */
         .badge-soft {
-            background: #f0f4ff;
-            color: #2152ff;
+            background: #eef4ee;
+            color: #166534;
             padding: 6px 14px;
             border-radius: 20px;
             font-size: 0.78rem;
@@ -575,7 +575,7 @@
         }
 
         .badge-soft:hover {
-            background: #2152ff;
+            background: #166534;
             color: #fff;
             transform: scale(1.05);
         }
@@ -652,8 +652,8 @@
         }
 
         .form-control-soft:focus {
-            border-color: #2152ff;
-            box-shadow: 0 0 0 3px rgba(33, 82, 255, 0.1);
+            border-color: #166534;
+            box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.1);
             outline: none;
             transform: translateY(-1px);
         }
@@ -749,13 +749,13 @@
         .kartu p { font-size: 0.92rem; color: #67748e; }
         .kartu .meta, .meta { font-size: 0.8rem; color: #67748e; }
         .badge {
-            align-self: flex-start; background: #f0f4ff; color: #2152ff; padding: 6px 14px;
+            align-self: flex-start; background: #eef4ee; color: #166534; padding: 6px 14px;
             border-radius: 20px; font-size: 0.78rem; font-weight: 500;
         }
         .badge.pin { background: var(--gradient-primary); color: #fff; }
         .thumb {
-            background: linear-gradient(310deg, rgba(33,82,255,0.14), rgba(33,212,253,0.14));
-            border: 2px dashed #c7d6f5; border-radius: 16px; min-height: 130px;
+            background: linear-gradient(310deg, rgba(22,101,52,0.14), rgba(22,101,52,0.14));
+            border: 2px dashed #cfdccf; border-radius: 16px; min-height: 130px;
             display: grid; place-items: center; color: #67748e; font-size: 0.85rem;
             text-align: center; padding: 12px; overflow: hidden;
         }
@@ -769,12 +769,12 @@
         .btn {
             background: var(--gradient-primary); color: #fff; border: none; cursor: pointer;
             padding: 10px 22px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
-            box-shadow: 0 4px 16px rgba(33, 82, 255, 0.3); transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(22, 101, 52, 0.3); transition: all 0.3s;
             text-decoration: none; display: inline-block;
         }
-        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(33, 82, 255, 0.4); color: #fff; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(22, 101, 52, 0.4); color: #fff; }
         .btn.garis { background: #fff; color: #344767; border: 2px solid #e2e8f0; box-shadow: none; }
-        .btn.garis:hover { border-color: #2152ff; color: #2152ff; box-shadow: 0 4px 12px rgba(33,82,255,0.1); }
+        .btn.garis:hover { border-color: #166534; color: #166534; box-shadow: 0 4px 12px rgba(22,101,52,0.1); }
         .btn.kecil { padding: 7px 16px; font-size: 0.85rem; }
         .btn:disabled { opacity: 0.55; cursor: wait; transform: none; }
         .field { margin-bottom: 13px; }
@@ -785,7 +785,7 @@
         }
         .field textarea { border-radius: 20px; }
         .field input:focus, .field select:focus, .field textarea:focus, .toolbar input:focus {
-            border-color: #2152ff; box-shadow: 0 0 0 3px rgba(33, 82, 255, 0.1); outline: none;
+            border-color: #166534; box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.1); outline: none;
         }
         .toolbar input { width: auto; flex: 1; min-width: 200px; }
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 16px; }
@@ -798,8 +798,8 @@
             border: 2px solid #e2e8f0; background: #fff; padding: 8px 16px; border-radius: 30px;
             font-weight: 600; font-size: 0.87rem; cursor: pointer; color: #344767; transition: all 0.3s;
         }
-        .tabs button:hover { border-color: #2152ff; color: #2152ff; }
-        .tabs button.aktif { background: var(--gradient-primary); border-color: transparent; color: #fff; box-shadow: 0 4px 16px rgba(33,82,255,0.3); }
+        .tabs button:hover { border-color: #166534; color: #166534; }
+        .tabs button.aktif { background: var(--gradient-primary); border-color: transparent; color: #fff; box-shadow: 0 4px 16px rgba(22,101,52,0.3); }
         .tbl-wrap { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
         th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
@@ -824,6 +824,116 @@
         .dlg-body { padding: 28px; }
         .dlg-body h3 { font-size: 1.35rem; font-weight: 700; color: #344767; margin: 10px 0 6px; }
         .dlg-body .isi { white-space: pre-wrap; margin-top: 14px; font-size: 0.95rem; color: #344767; }
+    </style>
+
+    <style>
+        /* ========== POLESAN HALUS (layout tetap, cuma dirapikan) ========== */
+        :root {
+            --bs-body-font-family: 'Plus Jakarta Sans', sans-serif;
+            --gradient-primary: #166534;
+            --gradient-dark: #1c2b21;
+            --soft-bg: #faf8f3;
+            --card-shadow: 0 1px 2px rgba(28, 43, 33, 0.05);
+            --card-shadow-hover: 0 6px 18px rgba(28, 43, 33, 0.08);
+            --ink: #22302a;
+            --muted: #5f6f66;
+            --line: #e6e0d2;
+            --accent: #b45309;
+        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--soft-bg); color: var(--ink); }
+        h1, h2, .section-title, .banner-content h1, .navbar-brand {
+            font-family: 'Fraunces', Georgia, serif; letter-spacing: 0;
+        }
+        .banner-content h1 { font-weight: 700; text-shadow: none; }
+        .banner-content .lead { opacity: 1; text-shadow: none; }
+        .section-title { font-weight: 600; color: var(--ink); }
+        .section-subtitle { color: var(--muted); }
+        .text-gradient { background: none; -webkit-text-fill-color: currentColor; color: #166534; }
+        .text-muted { color: var(--muted) !important; }
+
+        /* Navbar: solid, tanpa glass/blur */
+        .navbar-blur {
+            background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none;
+            border: 1px solid var(--line); border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(28,43,33,0.06); animation: none;
+        }
+        .navbar-brand { color: var(--ink); }
+        .school-logo, .footer-logo { background: #166534; border-radius: 8px; }
+        .school-logo:hover { transform: none; }
+        .nav-link { color: var(--muted) !important; }
+        .nav-link::after { background: var(--accent); }
+        .nav-link:hover, .nav-link.active { color: var(--ink) !important; background: #f1efe7; box-shadow: none; }
+
+        /* Tombol: solid, radius konsisten, tanpa kilau/glow */
+        .btn-gradient, .btn {
+            background: #166534; border-radius: 8px; box-shadow: none; font-weight: 600;
+        }
+        .btn-gradient::before { display: none; }
+        .btn-gradient:hover, .btn:hover { background: #14532d; transform: none; box-shadow: none; }
+        .btn-outline-soft, .btn.garis { border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
+        .btn-outline-soft:hover, .btn.garis:hover { border-color: #166534; color: #166534; box-shadow: none; transform: none; }
+        .banner-buttons .btn-solid, .banner-buttons .btn-glass { border-radius: 8px; box-shadow: none; }
+        .banner-buttons .btn-glass { background: transparent; backdrop-filter: none; border: 1px solid rgba(255,255,255,0.65); }
+        .banner-buttons .btn-solid:hover, .banner-buttons .btn-glass:hover { transform: none; box-shadow: none; }
+        .banner-content .badge-glass {
+            background: rgba(20, 50, 32, 0.55); backdrop-filter: none;
+            border: 1px solid rgba(255,255,255,0.25); border-radius: 999px;
+        }
+        .banner-section { border-radius: 16px; }
+        .banner-section:hover .banner-image { transform: none; }
+        .banner-overlay { background: linear-gradient(180deg, rgba(18,38,26,0.45), rgba(18,38,26,0.62)); }
+        .asset-placeholder { background: #1d4630; }
+        .asset-placeholder span { background: rgba(255,255,255,0.12); backdrop-filter: none; border-radius: 999px; }
+        .gallery-placeholder { background: #e9e4d6; color: var(--muted); }
+
+        /* Kartu: border tipis, radius seragam 12px, hover kalem */
+        .card-soft, .stats-card, .kartu, .panel, .stat, .state {
+            border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--card-shadow);
+        }
+        .card-soft:hover, .stats-card:hover, .kartu:hover, .stat:hover {
+            transform: translateY(-2px); box-shadow: var(--card-shadow-hover);
+        }
+        .stats-card .icon-circle, .section-title .title-icon { background: #eef4ee; border-radius: 10px; }
+        .stats-card .icon-circle svg, .section-title .title-icon svg { stroke: #166534; }
+        .stats-card:hover .icon-circle, .section-title:hover .title-icon { transform: none; }
+        .stats-card h3, .kartu h3, .dlg-body h3 { color: var(--ink); }
+        .kartu p, .kartu .meta, .meta, .stat span { color: var(--muted); }
+        .stat b { background: none; -webkit-text-fill-color: currentColor; color: #166534; }
+        .glass-panel {
+            background: #f6f3ea; backdrop-filter: none; -webkit-backdrop-filter: none;
+            border: 1px solid var(--line); border-radius: 12px; box-shadow: none;
+        }
+        .glass-panel:hover { background: #f1ecdd; transform: none; box-shadow: none; }
+        .gallery-item { border-radius: 12px; border: 1px solid var(--line); }
+        .gallery-item:hover { transform: none; box-shadow: var(--card-shadow-hover); }
+        .gallery-item:hover img { transform: none; }
+        .thumb { background: #f6f3ea; border: 1px dashed #d8d0ba; border-radius: 10px; color: var(--muted); }
+        .state { border-style: dashed; }
+        .badge, .badge-soft { background: #eef4ee; color: #166534; border-radius: 999px; }
+        .badge-soft:hover { background: #166534; transform: none; }
+        .badge.pin { background: var(--accent); }
+
+        /* Form & tab: radius 8px konsisten */
+        .form-control-soft, .field input, .field select, .toolbar input {
+            border: 1px solid var(--line); border-radius: 8px; font-family: inherit;
+        }
+        textarea.form-control-soft, .field textarea { border-radius: 8px; }
+        .form-control-soft:focus, .field input:focus, .field select:focus,
+        .field textarea:focus, .toolbar input:focus {
+            border-color: #166534; box-shadow: 0 0 0 3px rgba(22,101,52,0.14); transform: none;
+        }
+        .field label { color: var(--ink); }
+        .tabs button { border: 1px solid var(--line); border-radius: 999px; color: var(--ink); }
+        .tabs button:hover { border-color: #166534; color: #166534; }
+        .tabs button.aktif { background: #166534; box-shadow: none; }
+        th, td { border-bottom: 1px solid var(--line); }
+        th { color: var(--muted); }
+        dialog { border-radius: 14px; }
+        .footer-section { border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+
+        /* Animasi dekoratif dimatikan, transisi seperlunya saja */
+        .animate-float, .animate-pulse, .scroll-indicator { animation: none; }
+        .scroll-indicator { display: none; }
     </style>
 </head>
 <body>
@@ -884,7 +994,7 @@
                     Madrasah Aliyah Kejuruan Tarbiyatusshibyan
                 </span>
                 <h1>MAK-YATASHI</h1>
-                <p class="lead">Mencetak generasi unggul, kreatif, dan berdaya saing global — berita, pengumuman, agenda, galeri, dan PPDB dalam satu tempat.</p>
+                <p class="lead">Website resmi MAK-YATASHI. Berita sekolah, pengumuman, agenda, galeri kegiatan, dan informasi PPDB ada di sini.</p>
                 <div class="banner-buttons">
                     <a href="#profil" class="btn-solid">Jelajahi Sekolah</a>
                     <a href="#ppdb" class="btn-glass">Daftar PPDB</a>
@@ -897,7 +1007,7 @@
             <!-- Wave SVG -->
             <div class="wave-container">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 200" preserveAspectRatio="none">
-                    <path fill="#f8f9fa" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,106.7C960,117,1056,139,1152,138.7C1248,139,1344,117,1392,106.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+                    <path fill="#faf8f3" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,106.7C960,117,1056,139,1152,138.7C1248,139,1344,117,1392,106.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
                 </svg>
             </div>
         </div>
@@ -967,14 +1077,14 @@
             <div class="card-soft">
                 <div class="card-body d-flex align-items-center gap-4 flex-wrap">
                     <div class="animate-float" style="flex-shrink: 0;">
-                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                             <circle cx="12" cy="7" r="4"></circle>
                         </svg>
                     </div>
                     <div>
                         <h5 class="fw-bold text-gradient">Sambutan Kepala Sekolah</h5>
-                        <p class="mb-1"><em>"Assalamu'alaikum Wr. Wb. MAK-YATASHI berkomitmen membentuk siswa berkarakter, kompeten, dan siap kerja. Kami terus berinovasi dalam pembelajaran berbasis industri."</em></p>
+                        <p class="mb-1"><em>"Assalamu'alaikum Wr. Wb. Selamat datang di website MAK-YATASHI. Lewat halaman ini, orang tua dan siswa bisa mengikuti berita, pengumuman, dan agenda madrasah."</em></p>
                         <strong class="text-dark">— Kepala Madrasah</strong> <small class="text-muted">(nama &amp; foto menyusul)</small>
                     </div>
                 </div>
@@ -1042,25 +1152,25 @@
             <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="250">
                 <div class="card-soft h-100 text-center">
                     <div class="card-body">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
                             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                             <circle cx="12" cy="12" r="3"></circle>
                         </svg>
                         <h5 class="fw-bold">Visi</h5>
-                        <p class="text-muted small">Menjadi madrasah kejuruan unggulan yang menghasilkan lulusan kompeten, berakhlak, dan berwawasan global. <span class="text-muted">(redaksi resmi menyusul)</span></p>
+                        <p class="text-muted small">Lulusan yang terampil di bidangnya, berakhlak baik, dan siap melanjutkan ke dunia kerja atau pendidikan berikutnya. <span class="text-muted">(redaksi resmi menyusul)</span></p>
                     </div>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="350">
                 <div class="card-soft h-100 text-center">
                     <div class="card-body">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
                             <circle cx="12" cy="12" r="10"></circle>
                             <circle cx="12" cy="12" r="6"></circle>
                             <circle cx="12" cy="12" r="2"></circle>
                         </svg>
                         <h5 class="fw-bold">Misi</h5>
-                        <p class="text-muted small">Menyelenggarakan pendidikan berbasis industri dan mengembangkan karakter siswa secara holistik. <span class="text-muted">(redaksi resmi menyusul)</span></p>
+                        <p class="text-muted small">Pembelajaran kejuruan yang dekat dengan praktik kerja, dibarengi pembinaan karakter dan keagamaan. <span class="text-muted">(redaksi resmi menyusul)</span></p>
                     </div>
                 </div>
             </div>
@@ -1073,7 +1183,7 @@
                 <div class="row g-3 text-center">
                     <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
                         <div class="glass-panel p-3">
-                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2">
                                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                                 <circle cx="12" cy="7" r="4"></circle>
                             </svg>
@@ -1083,7 +1193,7 @@
                     </div>
                     <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
                         <div class="glass-panel p-3">
-                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2">
                                 <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                                 <circle cx="8.5" cy="7" r="4"></circle>
                             </svg>
@@ -1093,7 +1203,7 @@
                     </div>
                     <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
                         <div class="glass-panel p-3">
-                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2">
                                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                                 <circle cx="9" cy="7" r="4"></circle>
                             </svg>
@@ -1103,7 +1213,7 @@
                     </div>
                     <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="400">
                         <div class="glass-panel p-3">
-                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2">
                                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                                 <circle cx="12" cy="7" r="4"></circle>
                             </svg>
@@ -1156,12 +1266,12 @@
             </span>
             Jurusan
         </div>
-        <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Pilihan program keahlian unggulan di MAK-YATASHI</p>
+        <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Program keahlian yang dibuka di MAK-YATASHI</p>
         <div class="row g-4">
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
                 <div class="card-soft text-center h-100">
                     <div class="card-body">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
                             <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
                             <line x1="8" y1="21" x2="16" y2="21"></line>
                             <line x1="12" y1="17" x2="12" y2="21"></line>
@@ -1174,7 +1284,7 @@
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="250">
                 <div class="card-soft text-center h-100">
                     <div class="card-body">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
                             <rect x="2" y="6" width="20" height="12" rx="2" ry="2"></rect>
                             <circle cx="7" cy="12" r="2"></circle>
                             <circle cx="17" cy="12" r="2"></circle>
@@ -1187,7 +1297,7 @@
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="350">
                 <div class="card-soft text-center h-100">
                     <div class="card-body">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
                             <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
                         </svg>
                         <h5 class="fw-bold">Program Kejuruan</h5>
@@ -1377,7 +1487,7 @@
                 <div class="card-soft h-100">
                     <div class="card-body">
                         <div class="d-flex align-items-start gap-3 mb-3">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;">
                                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                                 <circle cx="12" cy="10" r="3"></circle>
                             </svg>
@@ -1387,7 +1497,7 @@
                             </div>
                         </div>
                         <div class="d-flex align-items-start gap-3 mb-3">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;">
                                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                             </svg>
                             <div>
@@ -1396,7 +1506,7 @@
                             </div>
                         </div>
                         <div class="d-flex align-items-start gap-3">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;">
                                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                                 <polyline points="22,6 12,13 2,6"></polyline>
                             </svg>
@@ -1406,7 +1516,7 @@
                             </div>
                         </div>
                         <div class="mt-4 p-5 glass-panel text-center">
-                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2">
                                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                                 <circle cx="12" cy="10" r="3"></circle>
                             </svg>
@@ -1450,7 +1560,7 @@
                             <small class="text-muted">Madrasah Aliyah Kejuruan Tarbiyatusshibyan</small>
                         </div>
                     </div>
-                    <p class="text-muted small">Mencetak generasi unggul, kreatif, dan berdaya saing global. Logo dan foto resmi menyusul.</p>
+                    <p class="text-muted small">Madrasah Aliyah Kejuruan Tarbiyatusshibyan. Logo dan foto resmi menyusul.</p>
                     <div class="d-flex gap-3 mt-2">
                         <a href="#" class="text-muted" style="font-size:1.3rem; transition: color 0.3s;"><i class="fab fa-facebook"></i></a>
                         <a href="#" class="text-muted" style="font-size:1.3rem; transition: color 0.3s;"><i class="fab fa-instagram"></i></a>
