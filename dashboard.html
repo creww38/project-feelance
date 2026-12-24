@@ -390,6 +390,32 @@
             transition: all 0.3s;
         }
         .banner-buttons .btn-glass:hover { background: rgba(33, 82, 255, 0.06); color: #2152ff; transform: translateY(-3px); }
+        .profil-emblem {
+            background: linear-gradient(135deg, #ffffff 0%, #eef4ff 60%, #e3f2fd 100%);
+            border: 1px solid rgba(33, 82, 255, 0.12);
+            border-radius: 16px;
+            padding: 28px 20px 20px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .profil-emblem img { width: 150px; height: 150px; object-fit: contain; }
+        .profil-emblem .emblem-nama { font-weight: 800; color: #141727; margin-top: 12px; letter-spacing: .3px; }
+        .profil-emblem .emblem-sub { color: #64748b; font-size: .9rem; }
+        .jurusan-panel {
+            background: var(--gradient-primary);
+            border-radius: 16px;
+            height: 180px;
+            margin-bottom: 16px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+            color: #fff;
+        }
+        .jurusan-panel span { font-size: .85rem; font-weight: 600; opacity: .92; padding: 0 16px; }
+        .banner-photo { position: relative; }
+        .banner-caption {
+            position: absolute; left: 14px; bottom: 14px;
+            background: rgba(20, 23, 39, 0.72); color: #fff;
+            padding: 6px 14px; border-radius: 30px; font-size: .85rem; font-weight: 600;
+        }
         .banner-photo {
             border-radius: 20px;
             overflow: hidden;
@@ -836,6 +862,7 @@
             </div>
             <div class="banner-photo">
                 <img class="banner-image" src="/public/assets/hero-prestasi.webp" alt="Siswi MAK-YATASHI memegang piala dan medali prestasi" fetchpriority="high">
+                <span class="banner-caption">Siswa Berprestasi MAK-YATASHI</span>
             </div>
         </div>
 
@@ -903,11 +930,9 @@
         <div class="container mt-5" data-aos="fade-up" data-aos-delay="200">
             <div class="card-soft">
                 <div class="card-body d-flex align-items-center gap-4 flex-wrap">
-                    <div class="animate-float" style="flex-shrink: 0;">
-                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg>
+                    <div style="flex-shrink: 0; text-align: center;">
+                        <img src="/public/assets/logo-mak-yatashi.png" alt="Logo MAK-YATASHI" style="width:84px;height:84px;object-fit:contain">
+                        <div class="text-muted small mt-1">Foto kepala sekolah<br>menyusul</div>
                     </div>
                     <div>
                         <h5 class="fw-bold text-gradient">Sambutan Kepala Sekolah</h5>
@@ -971,7 +996,11 @@
             <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150">
                 <div class="card-soft h-100">
                     <div class="card-body">
-                        <img src="/public/assets/profil-belajar.webp" alt="Siswa dan siswi MAK-YATASHI belajar bersama" loading="lazy" style="width:100%;border-radius:16px;margin-bottom:16px;object-fit:cover">
+                        <div class="profil-emblem">
+                            <img src="/public/assets/logo-mak-yatashi.png" alt="Logo resmi Madrasah Aliyah Kejuruan Tarbiyatusshibyan" loading="lazy">
+                            <div class="emblem-nama">MAK-YATASHI</div>
+                            <div class="emblem-sub">Madrasah Aliyah Kejuruan Tarbiyatusshibyan</div>
+                        </div>
                         <h5 class="fw-bold text-gradient">Sejarah Singkat</h5>
                         <p>MAK-YATASHI adalah Madrasah Aliyah Kejuruan Tarbiyatusshibyan. Profil dan sejarah resmi madrasah menyusul — halaman ini akan dilengkapi data resmi dari pihak sekolah.</p>
                     </div>
@@ -1099,12 +1128,14 @@
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
                 <div class="card-soft text-center h-100">
                     <div class="card-body">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
+                        <div class="jurusan-panel">
+                        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
                             <line x1="8" y1="21" x2="16" y2="21"></line>
                             <line x1="12" y1="17" x2="12" y2="21"></line>
                         </svg>
-                        <img src="/public/assets/jurusan-1.webp" alt="Siswi MAK-YATASHI memegang buku" loading="lazy" style="width:100%;height:180px;object-fit:cover;object-position:center;border-radius:16px;margin-bottom:16px">
+                        <span>Foto program menyusul</span>
+                        </div>
                         <h5 class="fw-bold">Program Kejuruan</h5>
                         <p class="text-muted small">Nama program dan kurikulum resmi menyusul dari pihak madrasah.</p>
                     </div>
@@ -1113,12 +1144,14 @@
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="250">
                 <div class="card-soft text-center h-100">
                     <div class="card-body">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
+                        <div class="jurusan-panel">
+                        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="2" y="6" width="20" height="12" rx="2" ry="2"></rect>
                             <circle cx="7" cy="12" r="2"></circle>
                             <circle cx="17" cy="12" r="2"></circle>
                         </svg>
-                        <img src="/public/assets/jurusan-2.webp" alt="Siswa MAK-YATASHI memegang buku sains" loading="lazy" style="width:100%;height:180px;object-fit:cover;object-position:center;border-radius:16px;margin-bottom:16px">
+                        <span>Foto program menyusul</span>
+                        </div>
                         <h5 class="fw-bold">Program Kejuruan</h5>
                         <p class="text-muted small">Nama program dan kurikulum resmi menyusul dari pihak madrasah.</p>
                     </div>
@@ -1127,10 +1160,12 @@
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="350">
                 <div class="card-soft text-center h-100">
                     <div class="card-body">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
+                        <div class="jurusan-panel">
+                        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
                         </svg>
-                        <img src="/public/assets/jurusan-3.webp" alt="Siswa MAK-YATASHI menyambut dengan tangan terulur" loading="lazy" style="width:100%;height:180px;object-fit:cover;object-position:center;border-radius:16px;margin-bottom:16px">
+                        <span>Foto program menyusul</span>
+                        </div>
                         <h5 class="fw-bold">Program Kejuruan</h5>
                         <p class="text-muted small">Nama program dan kurikulum resmi menyusul dari pihak madrasah.</p>
                     </div>
