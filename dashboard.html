@@ -310,86 +310,70 @@
             transform: translateY(-2px);
         }
 
-        /* ========== BANNER HERO (split: teks kiri, foto kanan) ========== */
+        /* ========== BANNER HERO (desain original: foto banner besar, teks overlay di tengah atas) ========== */
         .banner-section {
-            display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            align-items: center;
-            gap: clamp(24px, 4vw, 56px);
+            position: relative;
             width: 100%;
             max-width: 1400px;
+            min-height: clamp(560px, 78vh, 720px);
             margin: 0 auto;
-            padding: clamp(28px, 4vw, 56px);
             border-radius: 24px;
-            background: linear-gradient(135deg, #ffffff 0%, #eef4ff 55%, #e3f2fd 100%);
-            box-shadow: var(--card-shadow);
             overflow: hidden;
-        }
-        .banner-content {
             display: flex;
-            flex-direction: column;
             align-items: flex-start;
-            text-align: left;
-            color: #1e293b;
+            justify-content: center;
+            box-shadow: 0 16px 40px rgba(20, 23, 39, 0.16);
+            background: #141727;
+        }
+        .banner-scrim {
+            position: absolute; inset: 0; z-index: 2; pointer-events: none;
+            background: linear-gradient(180deg, rgba(20,23,39,0.62) 0%, rgba(20,23,39,0.34) 42%, rgba(20,23,39,0.08) 68%, rgba(20,23,39,0.28) 100%);
+        }
+        .banner-wave { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 3; width: 100%; height: 56px; display: block; pointer-events: none; }
+        .banner-content {
+            position: relative; z-index: 4;
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center; color: #fff;
+            max-width: 820px; padding: clamp(36px, 6vh, 64px) 24px 24px;
         }
         .banner-content .badge-glass {
-            background: rgba(33, 82, 255, 0.08);
-            border: 1px solid rgba(33, 82, 255, 0.18);
-            color: #2152ff;
-            padding: 8px 18px;
-            border-radius: 30px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.35);
+            color: #fff; padding: 8px 18px; border-radius: 30px;
+            font-size: 0.9rem; font-weight: 600; margin-bottom: 20px;
+            display: inline-flex; align-items: center; gap: 8px;
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
             animation: fadeInDown 1s ease-out 0.3s both;
         }
         .banner-content h1 {
-            font-size: clamp(2.6rem, 5vw, 4rem);
-            font-weight: 800;
-            letter-spacing: -1px;
-            color: #141727;
-            margin-bottom: 12px;
+            font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 800;
+            letter-spacing: -1px; color: #fff; margin-bottom: 12px;
+            text-shadow: 0 2px 18px rgba(20,23,39,0.45);
             animation: fadeInUp 1s ease-out 0.5s both;
         }
         .banner-content .lead {
-            font-size: 1.15rem;
-            color: #475569;
-            max-width: 540px;
+            font-size: 1.15rem; color: rgba(255,255,255,0.96); max-width: 640px;
+            text-shadow: 0 1px 12px rgba(20,23,39,0.55);
             animation: fadeInUp 1s ease-out 0.7s both;
         }
         .banner-buttons {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-            justify-content: flex-start;
-            margin-top: 24px;
-            animation: fadeInUp 1s ease-out 0.9s both;
+            display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+            margin-top: 24px; animation: fadeInUp 1s ease-out 0.9s both;
         }
         .banner-buttons .btn-solid {
-            background: var(--gradient-primary);
-            color: #fff;
-            padding: 12px 26px;
-            border-radius: 30px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s;
-            box-shadow: 0 4px 16px rgba(33, 82, 255, 0.25);
+            background: rgba(255,255,255,0.94); color: #2152ff;
+            padding: 12px 26px; border-radius: 30px; font-weight: 600;
+            text-decoration: none; transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(20,23,39,0.25);
         }
-        .banner-buttons .btn-solid:hover { transform: translateY(-3px); color: #fff; }
+        .banner-buttons .btn-solid:hover { transform: translateY(-3px); color: #2152ff; }
         .banner-buttons .btn-glass {
-            background: #fff;
-            border: 1px solid rgba(33, 82, 255, 0.35);
-            color: #2152ff;
-            padding: 12px 26px;
-            border-radius: 30px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s;
+            background: rgba(20,23,39,0.38); border: 1px solid rgba(255,255,255,0.55);
+            color: #fff; padding: 12px 26px; border-radius: 30px; font-weight: 600;
+            text-decoration: none; transition: all 0.3s;
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
         }
-        .banner-buttons .btn-glass:hover { background: rgba(33, 82, 255, 0.06); color: #2152ff; transform: translateY(-3px); }
+        .banner-buttons .btn-glass:hover { background: rgba(20,23,39,0.55); color: #fff; transform: translateY(-3px); }
         .profil-emblem {
             background: linear-gradient(135deg, #ffffff 0%, #eef4ff 60%, #e3f2fd 100%);
             border: 1px solid rgba(33, 82, 255, 0.12);
@@ -410,45 +394,13 @@
             color: #fff;
         }
         .jurusan-panel span { font-size: .85rem; font-weight: 600; opacity: .92; padding: 0 16px; }
-        .banner-photo { position: relative; }
-        .banner-caption {
-            position: absolute; left: 14px; bottom: 14px;
-            background: rgba(20, 23, 39, 0.72); color: #fff;
-            padding: 6px 14px; border-radius: 30px; font-size: .85rem; font-weight: 600;
-        }
-        .banner-photo {
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 16px 40px rgba(20, 23, 39, 0.16);
-            aspect-ratio: 4 / 3;
-            animation: fadeInUp 1s ease-out 0.4s both;
-        }
-
-        /* Slideshow banner */
-        .banner-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
-        .banner-slide.active { opacity: 1; pointer-events: auto; }
-        .banner-slide img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 36%; filter: brightness(1.04) saturate(1.05); }
-        .banner-slide:first-child img { object-position: 58% 32%; }
-        .slide-btn {
-            position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
-            width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer;
-            background: rgba(20,23,39,.55); color: #fff; font-size: 20px; line-height: 1;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .slide-btn:hover { background: rgba(20,23,39,.8); }
-        .slide-prev { left: 12px; } .slide-next { right: 12px; }
-        .slide-dots { position: absolute; right: 16px; bottom: 16px; z-index: 4; display: flex; gap: 7px; }
-        .slide-dot { width: 9px; height: 9px; border-radius: 50%; border: none; padding: 0; cursor: pointer; background: rgba(255,255,255,.55); }
-        .slide-dot.active { background: #fff; transform: scale(1.25); }
+        /* Slideshow banner: jalan sendiri, tanpa tombol/titik/caption */
+        .banner-slide { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+        .banner-slide.active { opacity: 1; }
+        .banner-slide img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 0%; filter: brightness(1.04) saturate(1.05); }
+        .banner-slide:nth-child(3) img { object-position: 55% 0%; }
+        .banner-slide:nth-child(4) img { object-position: 60% 0%; }
         @media (prefers-reduced-motion: reduce) { .banner-slide { transition: none; } }
-        .banner-image {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: cover;
-            object-position: 58% 32%;
-            filter: brightness(1.04) saturate(1.05);
-        }
 
         /* ========== CARDS ========== */
         .card-soft {
@@ -697,15 +649,11 @@
 
         /* ========== RESPONSIVE ========== */
         @media (max-width: 768px) {
-            .banner-section {
-                grid-template-columns: 1fr;
-                border-radius: 16px;
-                padding: 28px 22px;
-                gap: 22px;
-            }
+            .banner-section { border-radius: 16px; min-height: 640px; }
+            .banner-content { padding: 36px 20px 24px; }
             .banner-content h1 { font-size: 2.4rem; }
             .banner-content .lead { font-size: 1rem; }
-            .banner-photo { aspect-ratio: 16 / 11; }
+            .banner-slide img { transform: scale(1.6); transform-origin: 50% 0%; }
             .navbar-blur {
                 margin: 8px 10px;
             }
@@ -862,7 +810,21 @@
 
     <!-- ==================== BANNER HERO ==================== -->
     <section id="home" class="px-2 px-md-3">
-        <div class="banner-section">
+        <div class="banner-section" id="banner-slideshow" aria-label="Foto siswa MAK-YATASHI">
+            <div class="banner-slide active">
+                <img src="/public/assets/galeri-prestasi-putri.webp" alt="Dua siswi MAK-YATASHI memegang piala dan medali prestasi" fetchpriority="high">
+            </div>
+            <div class="banner-slide">
+                <img src="/public/assets/galeri-belajar-bersama.webp" alt="Dua siswi MAK-YATASHI membaca buku bersama" loading="lazy">
+            </div>
+            <div class="banner-slide">
+                <img src="/public/assets/galeri-prestasi-putra.webp" alt="Siswa MAK-YATASHI mengangkat piala prestasi" loading="lazy">
+            </div>
+            <div class="banner-slide">
+                <img src="/public/assets/galeri-berangkat.webp" alt="Siswi MAK-YATASHI membawa tas ransel berangkat sekolah" loading="lazy">
+            </div>
+            <div class="banner-scrim"></div>
+            <svg class="banner-wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 C240,56 480,0 720,16 C960,32 1200,56 1440,24 L1440,56 L0,56 Z" fill="#f8f9fa"></path></svg>
             <div class="banner-content">
                 <span class="badge-glass">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -878,61 +840,27 @@
                     <a href="#ppdb" class="btn-glass">Daftar PPDB</a>
                 </div>
             </div>
-            <div class="banner-photo" id="banner-slideshow" aria-roledescription="carousel" aria-label="Foto siswa MAK-YATASHI">
-                <div class="banner-slide active">
-                    <img src="/public/assets/hero-prestasi.webp" alt="Dua siswi MAK-YATASHI memegang piala dan medali prestasi" fetchpriority="high">
-                    <span class="banner-caption">Siswa Berprestasi</span>
-                </div>
-                <div class="banner-slide">
-                    <img src="/public/assets/galeri-belajar-bersama.webp" alt="Dua siswi MAK-YATASHI membaca buku bersama" loading="lazy">
-                    <span class="banner-caption">Belajar Bersama</span>
-                </div>
-                <div class="banner-slide">
-                    <img src="/public/assets/galeri-prestasi-putra.webp" alt="Siswa MAK-YATASHI mengangkat piala prestasi" loading="lazy">
-                    <span class="banner-caption">Prestasi Siswa</span>
-                </div>
-                <div class="banner-slide">
-                    <img src="/public/assets/galeri-berangkat.webp" alt="Siswi MAK-YATASHI membawa tas ransel berangkat sekolah" loading="lazy">
-                    <span class="banner-caption">Berangkat Sekolah</span>
-                </div>
-                <button class="slide-btn slide-prev" type="button" aria-label="Foto sebelumnya">&#8249;</button>
-                <button class="slide-btn slide-next" type="button" aria-label="Foto berikutnya">&#8250;</button>
-                <div class="slide-dots" role="tablist" aria-label="Pilih foto"></div>
-            </div>
             <script>
             (function () {
                 var box = document.getElementById('banner-slideshow');
                 if (!box) return;
                 var slides = box.querySelectorAll('.banner-slide');
-                var dotsBox = box.querySelector('.slide-dots');
+                if (slides.length < 2) return;
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
                 var i = 0, timer = null;
-                var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                slides.forEach(function (_, n) {
-                    var d = document.createElement('button');
-                    d.className = 'slide-dot' + (n === 0 ? ' active' : '');
-                    d.type = 'button';
-                    d.setAttribute('aria-label', 'Foto ' + (n + 1));
-                    d.addEventListener('click', function () { go(n); restart(); });
-                    dotsBox.appendChild(d);
-                });
-                var dots = dotsBox.children;
-                function go(n) {
-                    slides[i].classList.remove('active'); dots[i].classList.remove('active');
-                    i = (n + slides.length) % slides.length;
-                    slides[i].classList.add('active'); dots[i].classList.add('active');
+                function next() {
+                    slides[i].classList.remove('active');
+                    i = (i + 1) % slides.length;
+                    slides[i].classList.add('active');
                 }
-                function restart() {
-                    if (reduced) return;
-                    clearInterval(timer);
-                    timer = setInterval(function () { go(i + 1); }, 4500);
-                }
-                box.querySelector('.slide-prev').addEventListener('click', function () { go(i - 1); restart(); });
-                box.querySelector('.slide-next').addEventListener('click', function () { go(i + 1); restart(); });
-                box.addEventListener('mouseenter', function () { clearInterval(timer); });
-                box.addEventListener('mouseleave', restart);
-                box.addEventListener('touchstart', function () { clearInterval(timer); }, { passive: true });
-                box.addEventListener('touchend', restart, { passive: true });
-                restart();
+                function start() { stop(); timer = setInterval(next, 4500); }
+                function stop() { if (timer) clearInterval(timer); timer = null; }
+                box.addEventListener('mouseenter', stop);
+                box.addEventListener('mouseleave', start);
+                box.addEventListener('touchstart', stop, { passive: true });
+                box.addEventListener('touchend', start, { passive: true });
+                document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+                start();
             })();
             </script>
         </div>
