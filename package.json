@@ -10,7 +10,7 @@
     "engines": {
         "node": ">=18.x"
     },
-    "name": "sistech-api-root",
+    "name": "mak-yatashi-web",
     "private": true,
     "version": "1.0.0"
 }

@@ -95,7 +95,11 @@ app.get('/health', (req, res) => {
 // ROOT
 // ============================================
 app.get('/', (req, res) => {
-  res.json({ name: 'SISTech API', version: '1.0.0', docs: '/docs', dashboard: '/dashboard', health: '/health' });
+  res.sendFile(path.join(__dirname, 'dashboard.html'));
+});
+
+app.get('/api-info', (req, res) => {
+  res.json({ name: 'MAK-YATASHI', version: '1.0.0', docs: '/docs', dashboard: '/dashboard', health: '/health' });
 });
 
 // ============================================
@@ -538,7 +542,7 @@ app.all('*', (req, res) => {
 
 if (require.main === module) {
   const port = process.env.PORT || 5000;
-  app.listen(port, () => console.log(`SISTech API jalan di http://localhost:${port}`));
+  app.listen(port, () => console.log(`MAK-YATASHI jalan di http://localhost:${port}`));
 }
 
 module.exports = app;
