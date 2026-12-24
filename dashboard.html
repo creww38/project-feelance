@@ -1162,7 +1162,7 @@
                             <line x1="8" y1="21" x2="16" y2="21"></line>
                             <line x1="12" y1="17" x2="12" y2="21"></line>
                         </svg>
-                        <img src="/public/assets/jurusan-1.webp" alt="Siswi MAK-YATASHI memegang buku" loading="lazy" style="width:100%;height:180px;object-fit:cover;object-position:center 30%;border-radius:16px;margin-bottom:16px">
+                        <img src="/public/assets/jurusan-1.webp" alt="Siswi MAK-YATASHI memegang buku" loading="lazy" style="width:100%;height:180px;object-fit:cover;object-position:center;border-radius:16px;margin-bottom:16px">
                         <h5 class="fw-bold">Program Kejuruan</h5>
                         <p class="text-muted small">Nama program dan kurikulum resmi menyusul dari pihak madrasah.</p>
                     </div>
@@ -1176,7 +1176,7 @@
                             <circle cx="7" cy="12" r="2"></circle>
                             <circle cx="17" cy="12" r="2"></circle>
                         </svg>
-                        <img src="/public/assets/jurusan-2.webp" alt="Siswa MAK-YATASHI memegang buku sains" loading="lazy" style="width:100%;height:180px;object-fit:cover;object-position:center 30%;border-radius:16px;margin-bottom:16px">
+                        <img src="/public/assets/jurusan-2.webp" alt="Siswa MAK-YATASHI memegang buku sains" loading="lazy" style="width:100%;height:180px;object-fit:cover;object-position:center;border-radius:16px;margin-bottom:16px">
                         <h5 class="fw-bold">Program Kejuruan</h5>
                         <p class="text-muted small">Nama program dan kurikulum resmi menyusul dari pihak madrasah.</p>
                     </div>
@@ -1188,7 +1188,7 @@
                         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2152ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
                             <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
                         </svg>
-                        <img src="/public/assets/jurusan-3.webp" alt="Siswa MAK-YATASHI menyambut dengan tangan terulur" loading="lazy" style="width:100%;height:180px;object-fit:cover;object-position:center 30%;border-radius:16px;margin-bottom:16px">
+                        <img src="/public/assets/jurusan-3.webp" alt="Siswa MAK-YATASHI menyambut dengan tangan terulur" loading="lazy" style="width:100%;height:180px;object-fit:cover;object-position:center;border-radius:16px;margin-bottom:16px">
                         <h5 class="fw-bold">Program Kejuruan</h5>
                         <p class="text-muted small">Nama program dan kurikulum resmi menyusul dari pihak madrasah.</p>
                     </div>
@@ -1655,9 +1655,9 @@ function kartuBerita(item) {
   const thumb = el('div', 'thumb');
   if (item.gambar) {
     const img = el('img'); img.src = item.gambar; img.alt = item.judul || 'Foto berita'; img.loading = 'lazy';
-    img.onerror = () => { thumb.innerHTML = '<img src="/public/assets/galeri-belajar-bersama.webp" alt="Siswa MAK-YATASHI belajar bersama" loading="lazy">'; };
+    img.onerror = () => { thumb.innerHTML = '<img src="/public/assets/berita-fallback.webp" alt="Siswi MAK-YATASHI tersenyum di koridor madrasah" loading="lazy">'; };
     thumb.replaceChildren(img);
-  } else thumb.innerHTML = '<img src="/public/assets/galeri-belajar-bersama.webp" alt="Siswa MAK-YATASHI belajar bersama" loading="lazy">';
+  } else thumb.innerHTML = '<img src="/public/assets/berita-fallback.webp" alt="Siswi MAK-YATASHI tersenyum di koridor madrasah" loading="lazy">';
   card.append(thumb, el('span', 'badge', 'Berita'), el('h3', null, item.judul || '(tanpa judul)'));
   if (item.ringkasan) card.append(el('p', null, item.ringkasan));
   card.append(el('div', 'meta', tgl(item.published_at || item.created_at)));
@@ -1671,10 +1671,10 @@ async function bukaBerita(item) {
   $('dlg-judul').textContent = item.judul || '(tanpa judul)';
   $('dlg-meta').textContent = tgl(item.published_at || item.created_at);
   $('dlg-isi').textContent = 'Memuat isi berita…';
-  const thumb = $('dlg-thumb'); thumb.innerHTML = '<img src="/public/assets/galeri-belajar-bersama.webp" alt="Siswa MAK-YATASHI belajar bersama" loading="lazy">';
+  const thumb = $('dlg-thumb'); thumb.innerHTML = '<img src="/public/assets/berita-fallback.webp" alt="Siswi MAK-YATASHI tersenyum di koridor madrasah" loading="lazy">';
   if (item.gambar) {
     const img = el('img'); img.src = item.gambar; img.alt = item.judul || 'Foto berita';
-    img.onerror = () => { thumb.innerHTML = '<img src="/public/assets/galeri-belajar-bersama.webp" alt="Siswa MAK-YATASHI belajar bersama" loading="lazy">'; };
+    img.onerror = () => { thumb.innerHTML = '<img src="/public/assets/berita-fallback.webp" alt="Siswi MAK-YATASHI tersenyum di koridor madrasah" loading="lazy">'; };
     thumb.replaceChildren(img);
   }
   if (!dlg.open) dlg.showModal();
