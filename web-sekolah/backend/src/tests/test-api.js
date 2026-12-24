@@ -1,6 +1,7 @@
 const http = require('http');
 
-const TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjU5MzE5ZjZlLTkyYTEtNDcyYS1iM2QxLWYxYjFiY2Y1Y2EzMSIsImVtYWlsIjoiYWRtaW5Ac21hbnNhLnNjaC5pZCIsImlhdCI6MTc4NTY1NTYzNiwiZXhwIjoxNzg1NjU2NTM2fQ.ZCsOfgHFUr0DuIZPA8-eHtFfBmC6xwABBFp5051yUyo';
+const TOKEN = process.env.TEST_API_TOKEN;
+if (!TOKEN) { console.error('TEST_API_TOKEN belum diatur. Contoh: TEST_API_TOKEN=<token> node ' + __filename); process.exit(1); }
 
 function testAPI(method, path, data = null) {
   return new Promise((resolve, reject) => {

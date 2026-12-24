@@ -1,4 +1,5 @@
 // src/services/dashboard.service.ts
+import { Hari } from '@prisma/client';
 import prisma from '../config/database';
 import { startOfWeek, startOfMonth, startOfYear, format } from 'date-fns';
 
@@ -38,7 +39,7 @@ export class DashboardService {
       prisma.alumni.count(),
       this.getPPDBStats(),
       this.getVisitorStats(),
-      this.getSiswaStats(),
+      this.getSiswaChartStats(),
     ]);
 
     return {
@@ -80,7 +81,7 @@ export class DashboardService {
         prisma.jadwal.count({
           where: {
             guruId,
-            hari: this.getTodayDay(),
+            hari: { in: this.getTodayDay() ? [this.getTodayDay() as Hari] : [] },
           },
         }),
         prisma.materi.count({ where: { guruId } }),
@@ -96,7 +97,7 @@ export class DashboardService {
       prisma.jadwal.count({
         where: {
           kelas: { siswa: { some: { id: siswaId } } },
-          hari: this.getTodayDay(),
+          hari: { in: this.getTodayDay() ? [this.getTodayDay() as Hari] : [] },
         },
       }),
       prisma.tugas.count({
@@ -179,7 +180,7 @@ export class DashboardService {
     return { labels, data };
   }
 
-  private async getSiswaStats() {
+  private async getSiswaChartStats() {
     const tahunAjaran = await prisma.tahunAjaran.findFirst({
       where: { isActive: true },
     });
@@ -198,8 +199,17 @@ export class DashboardService {
     };
   }
 
-  private getTodayDay() {
-    const days = ['MINGGU', 'SENIN', 'SELASA', 'RABU', 'KAMIS', 'JUMAT', 'SABTU'];
+  // Enum Hari hanya SENIN–SABTU; hari Minggu tidak ada jadwal (null).
+  private getTodayDay(): Hari | null {
+    const days: (Hari | null)[] = [
+      null,
+      'SENIN',
+      'SELASA',
+      'RABU',
+      'KAMIS',
+      'JUMAT',
+      'SABTU',
+    ];
     return days[new Date().getDay()];
   }
 }

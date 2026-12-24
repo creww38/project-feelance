@@ -4,6 +4,10 @@ import { logger } from './logger';
 
 const redisClient = createClient({
   url: process.env.REDIS_URL || 'redis://localhost:6379',
+  socket: {
+    // Jangan retry tanpa henti bila Redis tidak tersedia — cache bersifat opsional.
+    reconnectStrategy: (retries) => (retries > 3 ? false : Math.min(retries * 200, 1000)),
+  },
 });
 
 redisClient.on('error', (err) => {
@@ -15,11 +19,25 @@ redisClient.on('connect', () => {
 });
 
 export const connectRedis = async (): Promise<void> => {
-  await redisClient.connect();
+  if (redisClient.isOpen) return;
+  try {
+    await redisClient.connect();
+  } catch (err) {
+    // Redis opsional: server tetap jalan tanpa cache.
+    logger.warn('Redis tidak tersedia, cache dinonaktifkan:', err);
+  }
 };
 
+// Semua operasi cache bersifat graceful: bila Redis belum/tidak terhubung,
+// kembalikan null / no-op alih-alih melempar error ke request.
 export const cacheGet = async (key: string): Promise<string | null> => {
-  return await redisClient.get(key);
+  if (!redisClient.isReady) return null;
+  try {
+    const value = await redisClient.get(key);
+    return typeof value === 'string' ? value : null;
+  } catch {
+    return null;
+  }
 };
 
 export const cacheSet = async (
@@ -27,19 +45,32 @@ export const cacheSet = async (
   value: string,
   expireInSeconds: number = 3600
 ): Promise<void> => {
-  await redisClient.set(key, value, {
-    EX: expireInSeconds,
-  });
+  if (!redisClient.isReady) return;
+  try {
+    await redisClient.set(key, value, { EX: expireInSeconds });
+  } catch {
+    /* cache opsional */
+  }
 };
 
 export const cacheDelete = async (key: string): Promise<void> => {
-  await redisClient.del(key);
+  if (!redisClient.isReady) return;
+  try {
+    await redisClient.del(key);
+  } catch {
+    /* cache opsional */
+  }
 };
 
 export const cacheDeletePattern = async (pattern: string): Promise<void> => {
-  const keys = await redisClient.keys(pattern);
-  if (keys.length > 0) {
-    await redisClient.del(keys);
+  if (!redisClient.isReady) return;
+  try {
+    const keys = await redisClient.keys(pattern);
+    if (keys.length > 0) {
+      await redisClient.del(keys);
+    }
+  } catch {
+    /* cache opsional */
   }
 };
 

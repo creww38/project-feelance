@@ -1,21 +1,58 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const crypto = require('crypto');
 const { createClient } = require('@supabase/supabase-js');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 
+// ============================================
+// KONFIGURASI (semua secret WAJIB dari environment variable, jangan hardcode)
+//   SUPABASE_URL, SUPABASE_SECRET_KEY, JWT_ACCESS_SECRET
+//   CORS_ORIGIN (opsional, pisahkan koma; kosong = cross-origin ditolak,
+//                dashboard satu origin tetap jalan tanpa CORS)
+//   PORT (opsional, default 5000, hanya untuk jalan lokal)
+// ============================================
+const JWT_SECRET = process.env.JWT_ACCESS_SECRET || '';
+const supabase = (process.env.SUPABASE_URL && process.env.SUPABASE_SECRET_KEY)
+  ? createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY)
+  : null;
+if (!supabase || !JWT_SECRET) {
+  console.error('[config] Environment belum lengkap: cek SUPABASE_URL, SUPABASE_SECRET_KEY, JWT_ACCESS_SECRET');
+}
+
 const app = express();
-app.use(cors());
-app.use(express.json());
+app.disable('x-powered-by');
+const corsOrigins = (process.env.CORS_ORIGIN || '').split(',').map((s) => s.trim()).filter(Boolean);
+app.use(cors({ origin: corsOrigins.length ? corsOrigins : false }));
+app.use(express.json({ limit: '1mb' }));
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
 
 // Serve static files from public folder
 app.use('/public', express.static(path.join(__dirname, 'public')));
 
-const supabase = createClient(
-  process.env.SUPABASE_URL || '',
-  process.env.SUPABASE_SECRET_KEY || ''
-);
+// Semua route API butuh database; tanpa konfigurasi balas 503 yang jelas
+// (bukan crash saat import / error mentah ke klien).
+app.use('/api', (req, res, next) => {
+  if (!supabase) return res.status(503).json({ status: 'error', message: 'Konfigurasi server belum lengkap' });
+  next();
+});
+
+// Error internal dicatat di server saja, klien cukup dapat pesan umum.
+const serverError = (res, err, status = 500) => {
+  console.error(err);
+  return res.status(status).json({ status: 'error', message: 'Terjadi kesalahan pada server' });
+};
+const pagination = (req) => {
+  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const limit = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || 10));
+  return { page, limit, from: (page - 1) * limit, to: page * limit - 1 };
+};
 
 // ============================================
 // MIDDLEWARE AUTH
@@ -27,7 +64,8 @@ const authMiddleware = (req, res, next) => {
   }
   try {
     const token = header.split(' ')[1];
-    const decoded = jwt.verify(token, process.env.JWT_ACCESS_SECRET || 'secret');
+    if (!JWT_SECRET) return res.status(503).json({ status: 'error', message: 'Konfigurasi server belum lengkap' });
+    const decoded = jwt.verify(token, JWT_SECRET);
     req.userId = decoded.id;
     next();
   } catch {
@@ -42,6 +80,10 @@ app.get('/docs', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'api-docs.html'));
 });
 
+app.get('/dashboard', (req, res) => {
+  res.sendFile(path.join(__dirname, 'dashboard.html'));
+});
+
 // ============================================
 // HEALTH
 // ============================================
@@ -53,7 +95,7 @@ app.get('/health', (req, res) => {
 // ROOT
 // ============================================
 app.get('/', (req, res) => {
-  res.json({ name: 'SISTech API', version: '1.0.0', docs: '/docs', health: '/health' });
+  res.json({ name: 'SISTech API', version: '1.0.0', docs: '/docs', dashboard: '/dashboard', health: '/health' });
 });
 
 // ============================================
@@ -61,8 +103,9 @@ app.get('/', (req, res) => {
 // ============================================
 app.post('/api/auth/login', async (req, res) => {
   try {
-    const { email, password } = req.body;
-    if (!email || !password) return res.status(400).json({ status: 'error', message: 'Email and password required' });
+    if (!JWT_SECRET) return res.status(503).json({ status: 'error', message: 'Konfigurasi server belum lengkap' });
+    const { email, password } = req.body || {};
+    if (typeof email !== 'string' || typeof password !== 'string' || !email || !password) return res.status(400).json({ status: 'error', message: 'Email and password required' });
 
     const { data: user, error } = await supabase.from('users').select('*').eq('email', email).single();
     if (error || !user) return res.status(401).json({ status: 'error', message: 'Invalid credentials' });
@@ -71,11 +114,11 @@ app.post('/api/auth/login', async (req, res) => {
     const valid = await bcrypt.compare(password, user.password);
     if (!valid) return res.status(401).json({ status: 'error', message: 'Invalid credentials' });
 
-    const token = jwt.sign({ id: user.id, email: user.email }, process.env.JWT_ACCESS_SECRET || 'secret', { expiresIn: '1h' });
+    const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, { expiresIn: '1h' });
     const { password: _, ...userData } = user;
     res.json({ status: 'success', message: 'Login berhasil', data: { user: userData, accessToken: token } });
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
@@ -90,10 +133,7 @@ app.get('/api/auth/me', authMiddleware, async (req, res) => {
 // ============================================
 app.get('/api/berita', async (req, res) => {
   try {
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 10;
-    const from = (page - 1) * limit;
-    const to = from + limit - 1;
+    const { page, limit, from, to } = pagination(req);
 
     const { data, error, count } = await supabase
       .from('berita')
@@ -111,22 +151,24 @@ app.get('/api/berita', async (req, res) => {
       }
     });
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
 app.get('/api/berita/:slug', async (req, res) => {
   try {
-    const { data, error } = await supabase.from('berita').select('*').eq('slug', req.params.slug).single();
+    const { data, error } = await supabase.from('berita').select('*').eq('slug', req.params.slug).eq('status', 'PUBLISHED').single();
     if (error || !data) return res.status(404).json({ status: 'error', message: 'Berita tidak ditemukan' });
     res.json({ status: 'success', data: { berita: data } });
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
 app.post('/api/berita', authMiddleware, async (req, res) => {
   try {
+    if (!req.body.judul || !req.body.konten) return res.status(400).json({ status: 'error', message: 'Judul dan konten wajib diisi' });
+    if (req.body.status && !['DRAFT', 'PUBLISHED'].includes(req.body.status)) return res.status(400).json({ status: 'error', message: 'Status tidak valid' });
     const { data, error } = await supabase.from('berita').insert({
       judul: req.body.judul,
       slug: req.body.judul.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
@@ -142,23 +184,30 @@ app.post('/api/berita', authMiddleware, async (req, res) => {
     if (error) throw error;
     res.status(201).json({ status: 'success', message: 'Berita berhasil dibuat', data: { berita: data } });
   } catch (err) {
-    res.status(400).json({ status: 'error', message: err.message });
+    serverError(res, err, 400);
   }
 });
 
 app.put('/api/berita/:id', authMiddleware, async (req, res) => {
   try {
+    if (req.body.status && !['DRAFT', 'PUBLISHED'].includes(req.body.status)) return res.status(400).json({ status: 'error', message: 'Status tidak valid' });
     const update = {};
     if (req.body.judul) update.judul = req.body.judul;
     if (req.body.konten) update.konten = req.body.konten;
-    if (req.body.ringkasan) update.ringkasan = req.body.ringkasan;
-    if (req.body.status) update.status = req.body.status;
+    if (req.body.ringkasan !== undefined) update.ringkasan = req.body.ringkasan;
+    if (req.body.gambar !== undefined) update.gambar = req.body.gambar;
+    if (req.body.kategoriId !== undefined) update.kategori_id = req.body.kategoriId;
+    if (req.body.status) {
+      update.status = req.body.status;
+      if (req.body.status === 'PUBLISHED') update.published_at = new Date().toISOString();
+    }
+    if (!Object.keys(update).length) return res.status(400).json({ status: 'error', message: 'Tidak ada data yang diubah' });
 
     const { data, error } = await supabase.from('berita').update(update).eq('id', req.params.id).select().single();
     if (error) throw error;
     res.json({ status: 'success', message: 'Berita berhasil diupdate', data: { berita: data } });
   } catch (err) {
-    res.status(400).json({ status: 'error', message: err.message });
+    serverError(res, err, 400);
   }
 });
 
@@ -168,7 +217,7 @@ app.delete('/api/berita/:id', authMiddleware, async (req, res) => {
     if (error) throw error;
     res.json({ status: 'success', message: 'Berita berhasil dihapus' });
   } catch (err) {
-    res.status(400).json({ status: 'error', message: err.message });
+    serverError(res, err, 400);
   }
 });
 
@@ -181,12 +230,14 @@ app.get('/api/pengumuman', async (req, res) => {
     if (error) throw error;
     res.json({ status: 'success', data: { items: data || [] } });
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
 app.post('/api/pengumuman', authMiddleware, async (req, res) => {
   try {
+    if (!req.body.judul || !req.body.konten) return res.status(400).json({ status: 'error', message: 'Judul dan konten wajib diisi' });
+    if (req.body.status && !['DRAFT', 'PUBLISHED'].includes(req.body.status)) return res.status(400).json({ status: 'error', message: 'Status tidak valid' });
     const { data, error } = await supabase.from('pengumuman').insert({
       judul: req.body.judul,
       konten: req.body.konten,
@@ -199,7 +250,7 @@ app.post('/api/pengumuman', authMiddleware, async (req, res) => {
     if (error) throw error;
     res.status(201).json({ status: 'success', message: 'Pengumuman berhasil dibuat', data: { pengumuman: data } });
   } catch (err) {
-    res.status(400).json({ status: 'error', message: err.message });
+    serverError(res, err, 400);
   }
 });
 
@@ -212,12 +263,13 @@ app.get('/api/agenda', async (req, res) => {
     if (error) throw error;
     res.json({ status: 'success', data: { items: data || [] } });
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
 app.post('/api/agenda', authMiddleware, async (req, res) => {
   try {
+    if (!req.body.judul || !req.body.tanggalMulai) return res.status(400).json({ status: 'error', message: 'Judul dan tanggal mulai wajib diisi' });
     const { data, error } = await supabase.from('agenda').insert({
       judul: req.body.judul,
       deskripsi: req.body.deskripsi,
@@ -229,7 +281,7 @@ app.post('/api/agenda', authMiddleware, async (req, res) => {
     if (error) throw error;
     res.status(201).json({ status: 'success', message: 'Agenda berhasil dibuat', data: { agenda: data } });
   } catch (err) {
-    res.status(400).json({ status: 'error', message: err.message });
+    serverError(res, err, 400);
   }
 });
 
@@ -242,7 +294,7 @@ app.get('/api/galeri', async (req, res) => {
     if (error) throw error;
     res.json({ status: 'success', data: { items: data || [] } });
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
@@ -251,7 +303,8 @@ app.get('/api/galeri', async (req, res) => {
 // ============================================
 app.post('/api/ppdb', async (req, res) => {
   try {
-    const no = 'PPDB' + Date.now().toString().slice(-6);
+    if (!req.body.namaLengkap || !req.body.nisn) return res.status(400).json({ status: 'error', message: 'Nama lengkap dan NISN wajib diisi' });
+    const no = 'PPDB' + Date.now().toString().slice(-6) + crypto.randomInt(1000, 10000);
     const { data, error } = await supabase.from('ppdb').insert({
       no_pendaftaran: no,
       nama_lengkap: req.body.namaLengkap,
@@ -270,17 +323,17 @@ app.post('/api/ppdb', async (req, res) => {
     if (error) throw error;
     res.status(201).json({ status: 'success', message: 'Pendaftaran berhasil', data: { ppdb: data } });
   } catch (err) {
-    res.status(400).json({ status: 'error', message: err.message });
+    serverError(res, err, 400);
   }
 });
 
 app.get('/api/ppdb/check/:no', async (req, res) => {
   try {
-    const { data, error } = await supabase.from('ppdb').select('*').eq('no_pendaftaran', req.params.no).single();
+    const { data, error } = await supabase.from('ppdb').select('no_pendaftaran, status, jurusan_id, created_at').eq('no_pendaftaran', req.params.no).single();
     if (error || !data) return res.status(404).json({ status: 'error', message: 'Data tidak ditemukan' });
     res.json({ status: 'success', data: { ppdb: data } });
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
@@ -306,7 +359,7 @@ app.get('/api/dashboard/admin', authMiddleware, async (req, res) => {
       totalSiswa: siswa.count || 0,
     }});
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
@@ -315,15 +368,12 @@ app.get('/api/dashboard/admin', authMiddleware, async (req, res) => {
 // ============================================
 app.get('/api/users', authMiddleware, async (req, res) => {
   try {
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 10;
-    const from = (page - 1) * limit;
-    const to = from + limit - 1;
+    const { page, limit, from, to } = pagination(req);
     const { data, error, count } = await supabase.from('users').select('id, email, username, nama_lengkap, foto, is_active, created_at', { count: 'exact' }).range(from, to).order('created_at', { ascending: false });
     if (error) throw error;
     res.json({ status: 'success', data: { items: data || [], meta: { total: count || 0, page, limit, totalPages: Math.ceil((count || 0) / limit) } } });
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
@@ -333,7 +383,7 @@ app.get('/api/users/profile', authMiddleware, async (req, res) => {
     if (error || !data) return res.status(404).json({ status: 'error', message: 'User not found' });
     res.json({ status: 'success', data: { user: data } });
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
@@ -346,7 +396,7 @@ app.get('/api/users/stats', authMiddleware, async (req, res) => {
     ]);
     res.json({ status: 'success', data: { total: total.count || 0, active: active.count || 0, inactive: inactive.count || 0 } });
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
@@ -359,7 +409,7 @@ app.get('/api/guru', authMiddleware, async (req, res) => {
     if (error) throw error;
     res.json({ status: 'success', data: { items: data || [] } });
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
@@ -372,7 +422,7 @@ app.get('/api/siswa', authMiddleware, async (req, res) => {
     if (error) throw error;
     res.json({ status: 'success', data: { items: data || [] } });
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
@@ -381,6 +431,7 @@ app.get('/api/siswa', authMiddleware, async (req, res) => {
 // ============================================
 app.post('/api/absensi', authMiddleware, async (req, res) => {
   try {
+    if (!req.body.siswaId || !req.body.status) return res.status(400).json({ status: 'error', message: 'Siswa dan status wajib diisi' });
     const { data, error } = await supabase.from('absensi').insert({
       siswa_id: req.body.siswaId,
       status: req.body.status,
@@ -390,18 +441,18 @@ app.post('/api/absensi', authMiddleware, async (req, res) => {
     if (error) throw error;
     res.status(201).json({ status: 'success', message: 'Absensi tercatat', data: { absensi: data } });
   } catch (err) {
-    res.status(400).json({ status: 'error', message: err.message });
+    serverError(res, err, 400);
   }
 });
 
 app.get('/api/absensi/siswa', authMiddleware, async (req, res) => {
   try {
-    const siswaId = req.query.siswaId || req.userId;
+    const siswaId = req.userId; // abaikan query siswaId: jangan bisa intip absensi orang lain
     const { data, error } = await supabase.from('absensi').select('*').eq('siswa_id', siswaId).order('tanggal', { ascending: false });
     if (error) throw error;
     res.json({ status: 'success', data: { items: data || [] } });
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
@@ -414,7 +465,7 @@ app.get('/api/notifikasi', authMiddleware, async (req, res) => {
     if (error) throw error;
     res.json({ status: 'success', data: { items: data || [] } });
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
@@ -423,16 +474,18 @@ app.get('/api/notifikasi', authMiddleware, async (req, res) => {
 // ============================================
 app.get('/api/pesan/conversations', authMiddleware, async (req, res) => {
   try {
+    if (!/^[A-Za-z0-9-]+$/.test(String(req.userId))) return res.status(401).json({ status: 'error', message: 'Invalid token' });
     const { data, error } = await supabase.from('pesan').select('*').or(`pengirim_id.eq.${req.userId},penerima_id.eq.${req.userId}`).order('created_at', { ascending: false });
     if (error) throw error;
     res.json({ status: 'success', data: { items: data || [] } });
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
 app.post('/api/pesan', authMiddleware, async (req, res) => {
   try {
+    if (!req.body.penerimaId || !req.body.konten) return res.status(400).json({ status: 'error', message: 'Penerima dan isi pesan wajib diisi' });
     const { data, error } = await supabase.from('pesan').insert({
       pengirim_id: req.userId,
       penerima_id: req.body.penerimaId,
@@ -441,7 +494,7 @@ app.post('/api/pesan', authMiddleware, async (req, res) => {
     if (error) throw error;
     res.status(201).json({ status: 'success', message: 'Pesan terkirim', data: { pesan: data } });
   } catch (err) {
-    res.status(400).json({ status: 'error', message: err.message });
+    serverError(res, err, 400);
   }
 });
 
@@ -454,7 +507,7 @@ app.get('/api/perpustakaan', authMiddleware, async (req, res) => {
     if (error) throw error;
     res.json({ status: 'success', data: { items: data || [] } });
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
@@ -463,15 +516,16 @@ app.get('/api/perpustakaan', authMiddleware, async (req, res) => {
 // ============================================
 app.get('/api/search', async (req, res) => {
   try {
-    const q = req.query.q;
+    const q = String(req.query.q || '').trim().slice(0, 100);
     if (!q) return res.status(400).json({ status: 'error', message: 'Query q required' });
+    const pattern = `%${q.replace(/[\\%_]/g, '\\$&')}%`;
     const [berita, users] = await Promise.all([
-      supabase.from('berita').select('id, judul, slug, ringkasan').ilike('judul', `%${q}%`).limit(5),
-      supabase.from('users').select('id, nama_lengkap, email, foto').ilike('nama_lengkap', `%${q}%`).limit(5),
+      supabase.from('berita').select('id, judul, slug, ringkasan').eq('status', 'PUBLISHED').ilike('judul', pattern).limit(5),
+      supabase.from('users').select('id, nama_lengkap, foto').ilike('nama_lengkap', pattern).limit(5),
     ]);
     res.json({ status: 'success', data: { berita: berita.data || [], users: users.data || [] } });
   } catch (err) {
-    res.status(500).json({ status: 'error', message: err.message });
+    serverError(res, err);
   }
 });
 
@@ -481,5 +535,10 @@ app.get('/api/search', async (req, res) => {
 app.all('*', (req, res) => {
   res.status(404).json({ status: 'error', message: `Route ${req.method} ${req.path} not found` });
 });
+
+if (require.main === module) {
+  const port = process.env.PORT || 5000;
+  app.listen(port, () => console.log(`SISTech API jalan di http://localhost:${port}`));
+}
 
 module.exports = app;

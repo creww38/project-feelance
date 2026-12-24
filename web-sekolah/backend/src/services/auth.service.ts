@@ -2,6 +2,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { AppError } from '../utils/AppError';
 import supabase from '../config/supabase';
+import { getJwtSecret } from '../config/jwt';
 
 export class AuthService {
   async login(data: { email: string; password: string }) {
@@ -26,13 +27,13 @@ export class AuthService {
 
     const accessToken = jwt.sign(
       { id: user.id, email: user.email },
-      process.env.JWT_ACCESS_SECRET || 'secret',
+      getJwtSecret('access'),
       { expiresIn: '15m' }
     );
 
     const refreshToken = jwt.sign(
       { id: user.id },
-      process.env.JWT_REFRESH_SECRET || 'secret',
+      getJwtSecret('refresh'),
       { expiresIn: '7d' }
     );
 
@@ -57,7 +58,7 @@ export class AuthService {
     if (!token) throw new AppError('Refresh token tidak ditemukan', 401);
 
     try {
-      const decoded = jwt.verify(token, process.env.JWT_REFRESH_SECRET || 'secret') as any;
+      const decoded = jwt.verify(token, getJwtSecret('refresh')) as any;
       
       const { data: user, error } = await supabase
         .from('users')
@@ -71,13 +72,13 @@ export class AuthService {
 
       const accessToken = jwt.sign(
         { id: user.id, email: user.email },
-        process.env.JWT_ACCESS_SECRET || 'secret',
+        getJwtSecret('access'),
         { expiresIn: '15m' }
       );
 
       const newRefreshToken = jwt.sign(
         { id: user.id },
-        process.env.JWT_REFRESH_SECRET || 'secret',
+        getJwtSecret('refresh'),
         { expiresIn: '7d' }
       );
 

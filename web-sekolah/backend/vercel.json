@@ -1,28 +1,13 @@
 {
-  "version": 2,
-  "name": "sistech-api",
-  "builds": [
-    {
-      "src": "api/index.js",
-      "use": "@vercel/node"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/docs",
-      "dest": "/public/api-docs.html"
-    },
-    {
-      "src": "/health",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "/api/(.*)",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/api/index.js"
-    }
-  ]
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "rewrites": [
+        {
+            "destination": "/public/api-docs.html",
+            "source": "/docs"
+        },
+        {
+            "destination": "/api/index.js",
+            "source": "/(.*)"
+        }
+    ]
 }

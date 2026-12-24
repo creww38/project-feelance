@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import supabase from '../config/supabase';
+import { getJwtSecret } from '../config/jwt';
 
 /**
  * Required authentication middleware
@@ -17,7 +18,7 @@ export const authenticate = async (
     }
 
     const token = authHeader.split(' ')[1];
-    const decoded = jwt.verify(token, process.env.JWT_ACCESS_SECRET || 'secret') as any;
+    const decoded = jwt.verify(token, getJwtSecret('access')) as any;
 
     const { data: user, error } = await supabase
       .from('users')
@@ -76,7 +77,7 @@ export const optionalAuth = async (
     }
 
     const token = authHeader.split(' ')[1];
-    const decoded = jwt.verify(token, process.env.JWT_ACCESS_SECRET || 'secret') as any;
+    const decoded = jwt.verify(token, getJwtSecret('access')) as any;
 
     const { data: user } = await supabase
       .from('users')

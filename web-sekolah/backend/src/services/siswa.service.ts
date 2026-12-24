@@ -4,6 +4,7 @@ import { AppError } from '../utils/AppError';
 import { PaginationOptions } from '../utils/pagination';
 import bcrypt from 'bcryptjs';
 import prisma from '../config/database';
+import { PasswordUtils } from '../utils/password';
 
 const siswaRepository = new SiswaRepository();
 const userRepository = new UserRepository();
@@ -80,7 +81,9 @@ export class SiswaService {
     }
 
     // Create user
-    const hashedPassword = await bcrypt.hash(data.password || 'Siswa123!', 12);
+    // Tanpa password dari admin: buat password acak (bukan default yang diketahui publik).
+    // Siswa/admin perlu reset password untuk login pertama.
+    const hashedPassword = await bcrypt.hash(data.password || PasswordUtils.generateRandom(16), 12);
     const user = await userRepository.create({
       email: data.email,
       username: data.username,

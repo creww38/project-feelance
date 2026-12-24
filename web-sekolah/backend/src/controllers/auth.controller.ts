@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import supabase from '../config/supabase';
+import { getJwtSecret } from '../config/jwt';
 import { ResponseHelper } from '../utils/responseHelper';
 import { AppError } from '../utils/AppError';
 
@@ -23,8 +24,8 @@ export class AuthController {
             const valid = await bcrypt.compare(password, user.password);
             if (!valid) return ResponseHelper.unauthorized(res, 'Email atau password salah');
 
-            const accessToken = jwt.sign({ id: user.id, email: user.email }, process.env.JWT_ACCESS_SECRET || 'secret', { expiresIn: '1h' });
-            const refreshToken = jwt.sign({ id: user.id }, process.env.JWT_REFRESH_SECRET || 'secret', { expiresIn: '7d' });
+            const accessToken = jwt.sign({ id: user.id, email: user.email }, getJwtSecret('access'), { expiresIn: '1h' });
+            const refreshToken = jwt.sign({ id: user.id }, getJwtSecret('refresh'), { expiresIn: '7d' });
 
             await supabase.from('users').update({ last_login: new Date().toISOString(), refresh_token: refreshToken }).eq('id', user.id);
 
@@ -92,12 +93,12 @@ export class AuthController {
             const token = req.cookies?.refreshToken || req.body?.refreshToken;
             if (!token) return ResponseHelper.badRequest(res, 'Refresh token tidak ditemukan');
 
-            const decoded = jwt.verify(token, process.env.JWT_REFRESH_SECRET || 'secret') as any;
+            const decoded = jwt.verify(token, getJwtSecret('refresh')) as any;
             const { data: user, error } = await supabase.from('users').select('id, email, refresh_token').eq('id', decoded.id).single();
             if (error || !user || user.refresh_token !== token) return ResponseHelper.unauthorized(res, 'Token tidak valid');
 
-            const accessToken = jwt.sign({ id: user.id, email: user.email }, process.env.JWT_ACCESS_SECRET || 'secret', { expiresIn: '1h' });
-            const newRefresh = jwt.sign({ id: user.id }, process.env.JWT_REFRESH_SECRET || 'secret', { expiresIn: '7d' });
+            const accessToken = jwt.sign({ id: user.id, email: user.email }, getJwtSecret('access'), { expiresIn: '1h' });
+            const newRefresh = jwt.sign({ id: user.id }, getJwtSecret('refresh'), { expiresIn: '7d' });
 
             await supabase.from('users').update({ refresh_token: newRefresh }).eq('id', user.id);
             res.cookie('refreshToken', newRefresh, { httpOnly: true, secure: false, sameSite: 'lax', maxAge: 7 * 24 * 60 * 60 * 1000 });

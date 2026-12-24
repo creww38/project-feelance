@@ -263,12 +263,12 @@
         <span class="ver">v1.0.0</span>
     </div>
     <div class="tb-center">
-        <span class="status"><span class="stat-dot"></span> BASE: https://backend-kappa-eight-33.vercel.app/docs</span>
+        <span class="status"><span class="stat-dot"></span> BASE: <span id="base-url">/api</span></span>
     </div>
     <div class="tb-right">
-        <span class="meta-item">ENDPOINTS <b id="ep-count">28</b></span>
-        <span class="meta-item">AUTH <b id="auth-count">14</b></span>
-        <span class="meta-item">PUBLIC <b id="pub-count">14</b></span>
+        <span class="meta-item">ENDPOINTS <b id="ep-count">27</b></span>
+        <span class="meta-item">AUTH <b id="auth-count">18</b></span>
+        <span class="meta-item">PUBLIC <b id="pub-count">9</b></span>
         <span class="meta-item time" id="clock">00:00:00</span>
     </div>
 </div>
@@ -278,14 +278,14 @@
     <span class="tk-label">API STATUS</span>
     <div class="tk-track">
         <div class="tk-inner" id="ticker-content">
-            <span class="tk-item"><b class="tk-tag get">GET</b> /auth/me — User Profile</span><span class="tk-sep">|</span>
-            <span class="tk-item"><b class="tk-tag post">POST</b> /auth/login — Authentication</span><span class="tk-sep">|</span>
-            <span class="tk-item"><b class="tk-tag get">GET</b> /berita — Public News Feed</span><span class="tk-sep">|</span>
-            <span class="tk-item"><b class="tk-tag post">POST</b> /berita — Create News</span><span class="tk-sep">|</span>
-            <span class="tk-item"><b class="tk-tag get">GET</b> /pengumuman — Announcements</span><span class="tk-sep">|</span>
-            <span class="tk-item"><b class="tk-tag get">GET</b> /dashboard/admin — Admin Stats</span><span class="tk-sep">|</span>
-            <span class="tk-item"><b class="tk-tag get">GET</b> /users — User Management</span><span class="tk-sep">|</span>
-            <span class="tk-item"><b class="tk-tag post">POST</b> /ppdb — Registration</span>
+            <span class="tk-item"><b class="tk-tag get">GET</b> /api/auth/me — User Profile</span><span class="tk-sep">|</span>
+            <span class="tk-item"><b class="tk-tag post">POST</b> /api/auth/login — Authentication</span><span class="tk-sep">|</span>
+            <span class="tk-item"><b class="tk-tag get">GET</b> /api/berita — Public News Feed</span><span class="tk-sep">|</span>
+            <span class="tk-item"><b class="tk-tag post">POST</b> /api/berita — Create News</span><span class="tk-sep">|</span>
+            <span class="tk-item"><b class="tk-tag get">GET</b> /api/pengumuman — Announcements</span><span class="tk-sep">|</span>
+            <span class="tk-item"><b class="tk-tag get">GET</b> /api/dashboard/admin — Admin Stats</span><span class="tk-sep">|</span>
+            <span class="tk-item"><b class="tk-tag get">GET</b> /api/users — User Management</span><span class="tk-sep">|</span>
+            <span class="tk-item"><b class="tk-tag post">POST</b> /api/ppdb — Registration</span>
         </div>
     </div>
 </div>
@@ -356,33 +356,30 @@
 
 <script>
 (function() {
+    // ============================================================
+    // KONFIGURASI API — ganti di sini kalau backend pindah.
+    // Default satu origin dengan halaman docs ini (route /docs),
+    // fallback ke backend Vercel kalau dibuka via file://.
+    // Path endpoint di bawah relatif terhadap base ini (tanpa /api).
+    // ============================================================
+    var API_BASE = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+        ? window.location.origin + '/api'
+        : 'https://backend-kappa-eight-33.vercel.app/api';
+    var baseEl = document.getElementById('base-url');
+    if (baseEl) baseEl.textContent = API_BASE;
+
     // ============================================
     // DATA
     // ============================================
     var endpoints = [
         { id:'auth-login', group:'Authentication', method:'POST', path:'/auth/login', summary:'Login user', auth:false,
-          body:'{\n  "email": "makyatashi@gmail.com",\n  "password": "*******"\n}',
+          body:'{\n  "email": "user@example.com",\n  "password": "*******"\n}',
           params:[],
-          response200:'{\n  "status": "success",\n  "message": "Login berhasil",\n  "data": {\n    "user": { "id":"uuid", "email":"...", "userRoles":[...] },\n    "accessToken": "eyJ..."\n  }\n}',
+          response200:'{\n  "status": "success",\n  "message": "Login berhasil",\n  "data": {\n    "user": { "id":"uuid", "email":"...", "nama_lengkap":"..." },\n    "accessToken": "eyJ..."\n  }\n}',
           errors:'401 | Email atau password salah\n401 | Akun dinonaktifkan\n400 | Validasi gagal' },
-        { id:'auth-register', group:'Authentication', method:'POST', path:'/auth/register', summary:'Register new user', auth:false,
-          body:'{\n  "email": "user@smansa.sch.id",\n  "username": "user",\n  "password": "Password123!",\n  "namaLengkap": "Nama Lengkap",\n  "role": "GURU"\n}',
-          params:[],
-          response200:'{\n  "status": "success",\n  "message": "Registrasi berhasil",\n  "data": { "user": { "id":"uuid", "email":"..." } }\n}' },
         { id:'auth-me', group:'Authentication', method:'GET', path:'/auth/me', summary:'Current user profile', auth:true,
           params:[{name:'Authorization',in:'header',type:'string',required:true,desc:'Bearer <accessToken>'}],
           response200:'{\n  "status": "success",\n  "data": { "user": {...} }\n}' },
-        { id:'auth-refresh', group:'Authentication', method:'POST', path:'/auth/refresh-token', summary:'Refresh access token', auth:false,
-          body:'{\n  "refreshToken": "eyJ..."\n}',
-          params:[],
-          response200:'{\n  "status": "success",\n  "data": { "accessToken": "eyJ..." }\n}' },
-        { id:'auth-logout', group:'Authentication', method:'POST', path:'/auth/logout', summary:'Logout user', auth:true,
-          params:[],
-          response200:'{\n  "status": "success",\n  "message": "Logout berhasil"\n}' },
-        { id:'auth-change-password', group:'Authentication', method:'POST', path:'/auth/change-password', summary:'Change password', auth:true,
-          body:'{\n  "oldPassword": "...",\n  "newPassword": "..."\n}',
-          params:[],
-          response200:'{\n  "status": "success",\n  "message": "Password berhasil diubah"\n}' },
         { id:'berita-list', group:'Berita', method:'GET', path:'/berita', summary:'Get all news (paginated)', auth:false,
           params:[{name:'page',in:'query',type:'integer',required:false,desc:'Page number'},{name:'limit',in:'query',type:'integer',required:false,desc:'Items per page'}],
           response200:'{\n  "status": "success",\n  "data": { "items":[...], "meta":{...} }\n}' },
@@ -410,18 +407,15 @@
         { id:'dashboard-admin', group:'Dashboard', method:'GET', path:'/dashboard/admin', summary:'Admin dashboard stats', auth:true,
           params:[],
           response200:'{\n  "status": "success",\n  "data": { "totalUsers":1, "totalBerita":0 }\n}' },
-        { id:'dashboard-guru', group:'Dashboard', method:'GET', path:'/dashboard/guru', summary:'Teacher dashboard', auth:true,
-          params:[],
-          response200:'{\n  "status": "success",\n  "data": {}\n}' },
-        { id:'dashboard-siswa', group:'Dashboard', method:'GET', path:'/dashboard/siswa', summary:'Student dashboard', auth:true,
-          params:[],
-          response200:'{\n  "status": "success",\n  "data": {}\n}' },
         { id:'users-list', group:'Users', method:'GET', path:'/users', summary:'Get all users', auth:true,
           params:[{name:'page',in:'query',type:'integer',required:false},{name:'limit',in:'query',type:'integer',required:false}],
           response200:'{\n  "status": "success",\n  "data": { "items":[...], "meta":{...} }\n}' },
         { id:'users-profile', group:'Users', method:'GET', path:'/users/profile', summary:'Get own profile', auth:true,
           params:[],
           response200:'{\n  "status": "success",\n  "data": { "user": {...} }\n}' },
+        { id:'users-stats', group:'Users', method:'GET', path:'/users/stats', summary:'User statistics', auth:true,
+          params:[],
+          response200:'{\n  "status": "success",\n  "data": { "total":0, "active":0, "inactive":0 }\n}' },
         { id:'ppdb-create', group:'PPDB', method:'POST', path:'/ppdb', summary:'Submit registration', auth:false,
           body:'{\n  "namaLengkap": "...",\n  "jenisKelamin": "L",\n  "jurusanId": "uuid"\n}',
           params:[],
@@ -429,6 +423,10 @@
         { id:'ppdb-check', group:'PPDB', method:'GET', path:'/ppdb/check/{noPendaftaran}', summary:'Check status', auth:false,
           params:[{name:'noPendaftaran',in:'path',type:'string',required:true}],
           response200:'{\n  "status": "success",\n  "data": { "ppdb": {...} }\n}' },
+        { id:'agenda-create', group:'Agenda', method:'POST', path:'/agenda', summary:'Create event', auth:true,
+          body:'{\n  "judul": "...",\n  "tanggalMulai": "2026-01-01T08:00:00Z"\n}',
+          params:[],
+          response200:'{\n  "status": "success",\n  "data": { "agenda": {...} }\n}' },
         { id:'galeri-list', group:'Galeri', method:'GET', path:'/galeri', summary:'Get gallery', auth:false,
           params:[],
           response200:'{\n  "status": "success",\n  "data": { "items": [...] }\n}' },
@@ -445,10 +443,20 @@
           body:'{\n  "siswaId": "uuid",\n  "status": "HADIR"\n}',
           params:[],
           response200:'{\n  "status": "success",\n  "data": { "absensi": {...} }\n}' },
+        { id:'absensi-list', group:'Absensi', method:'GET', path:'/absensi/siswa', summary:'Own attendance history', auth:true,
+          params:[],
+          response200:'{\n  "status": "success",\n  "data": { "items": [...] }\n}' },
         { id:'notifikasi-list', group:'Notifikasi', method:'GET', path:'/notifikasi', summary:'Get notifications', auth:true,
           params:[],
           response200:'{\n  "status": "success",\n  "data": { "items": [...] }\n}' },
         { id:'pesan-conversations', group:'Pesan', method:'GET', path:'/pesan/conversations', summary:'Get conversations', auth:true,
+          params:[],
+          response200:'{\n  "status": "success",\n  "data": { "items": [...] }\n}' },
+        { id:'pesan-create', group:'Pesan', method:'POST', path:'/pesan', summary:'Send message', auth:true,
+          body:'{\n  "penerimaId": "uuid",\n  "konten": "..."\n}',
+          params:[],
+          response200:'{\n  "status": "success",\n  "data": { "pesan": {...} }\n}' },
+        { id:'perpustakaan-list', group:'Perpustakaan', method:'GET', path:'/perpustakaan', summary:'Get books', auth:true,
           params:[],
           response200:'{\n  "status": "success",\n  "data": { "items": [...] }\n}' },
         { id:'search', group:'Search', method:'GET', path:'/search?q=keyword', summary:'Global search', auth:false,
@@ -471,13 +479,26 @@
     // ============================================
     // HELPERS
     // ============================================
+    // Semua teks yang masuk innerHTML WAJIB lewat sini dulu.
+    function escapeHtml(s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
     function highlightJSON(json) {
-        return json
+        return escapeHtml(json)
             .replace(/(".*?")\s*:/g, '<span class="key">$1</span>:')
             .replace(/: ("[^"]*")/g, ': <span class="str">$1</span>')
             .replace(/: (\d+)/g, ': <span class="num">$1</span>')
-            .replace(/: (true|false|null)/g, ': <span class="bool">$1</span>')
-            .replace(/\/\/.*/g, '<span class="cmt">$&</span>');
+            .replace(/: (true|false|null)/g, ': <span class="bool">$1</span>');
+    }
+
+    function buildCurl(ep) {
+        var curl = 'curl -X ' + ep.method + ' ' + API_BASE + ep.path;
+        if (ep.auth) curl += ' -H "Authorization: Bearer <TOKEN>"';
+        if (ep.body) curl += ' -H "Content-Type: application/json" -d \'' + ep.body.replace(/\n/g, ' ').replace(/\s+/g, ' ').trim() + '\'';
+        return curl;
     }
 
     function getFiltered() {
@@ -493,12 +514,12 @@
     function renderCard(ep) {
         var cls = ep.method.toLowerCase();
         var tag = ep.auth ? '<span class="ep-tag auth">AUTH</span>' : '<span class="ep-tag pub">PUBLIC</span>';
-        var h = '<div class="endpoint" data-id="' + ep.id + '"><div class="ep-header" onclick="window._toggle(\'' + ep.id + '\')"><span class="ep-method ' + cls + '">' + ep.method + '</span><span class="ep-path">' + ep.path + '</span><div class="ep-tags">' + tag + '</div><span class="ep-summary">' + ep.summary + '</span></div><div class="ep-body" id="body-' + ep.id + '">';
+        var h = '<div class="endpoint" data-id="' + escapeHtml(ep.id) + '"><div class="ep-header" data-action="toggle" data-id="' + escapeHtml(ep.id) + '"><span class="ep-method ' + escapeHtml(cls) + '">' + escapeHtml(ep.method) + '</span><span class="ep-path">' + escapeHtml(ep.path) + '</span><div class="ep-tags">' + tag + '</div><span class="ep-summary">' + escapeHtml(ep.summary) + '</span></div><div class="ep-body" id="body-' + escapeHtml(ep.id) + '">';
 
         if (ep.params && ep.params.length > 0) {
             h += '<div class="ep-label">Parameters</div><table><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr>';
             ep.params.forEach(function(p) {
-                h += '<tr><td>' + p.name + '</td><td>' + p.in + '</td><td>' + p.type + '</td><td>' + (p.required ? '<span class="required">YES</span>' : 'no') + '</td><td>' + (p.desc || '-') + '</td></tr>';
+                h += '<tr><td>' + escapeHtml(p.name) + '</td><td>' + escapeHtml(p.in) + '</td><td>' + escapeHtml(p.type) + '</td><td>' + (p.required ? '<span class="required">YES</span>' : 'no') + '</td><td>' + escapeHtml(p.desc || '-') + '</td></tr>';
             });
             h += '</table>';
         }
@@ -510,14 +531,10 @@
         h += '<div class="ep-label">Response 200</div><div class="code-block">' + highlightJSON(ep.response200) + '</div>';
 
         if (ep.errors) {
-            h += '<div class="ep-label">Error Codes</div><div class="code-block" style="color:var(--red)">' + ep.errors + '</div>';
+            h += '<div class="ep-label">Error Codes</div><div class="code-block" style="color:var(--red)">' + escapeHtml(ep.errors) + '</div>';
         }
 
-        var curl = 'curl -X ' + ep.method + 'https://backend-kappa-eight-33.vercel.app' + ep.path;
-        if (ep.auth) curl += ' -H "Authorization: Bearer <TOKEN>"';
-        if (ep.body) curl += ' -H "Content-Type: application/json" -d \'' + ep.body.replace(/\n/g,' ').replace(/\s+/g,' ').trim() + '\'';
-
-        h += '<div class="ep-label">cURL</div><div class="code-block">' + curl.replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</div><div style="margin-top:8px"><button class="try-btn" onclick="window._copy(this,\'' + ep.id + '\')">COPY</button></div>';
+        h += '<div class="ep-label">cURL</div><div class="code-block">' + escapeHtml(buildCurl(ep)) + '</div><div style="margin-top:8px"><button class="try-btn" data-action="copy" data-id="' + escapeHtml(ep.id) + '">COPY</button></div>';
         h += '</div></div>';
         return h;
     }
@@ -525,38 +542,40 @@
     function renderAll() {
         var filtered = getFiltered();
         if (filtered.length === 0) {
-            content.innerHTML = '<div class="section-info">No endpoints match. <a href="#" onclick="window._reset()">Reset filters</a></div>';
+            content.innerHTML = '<div class="section-info">No endpoints match. <a href="#" data-action="reset">Reset filters</a></div>';
             return;
         }
-        var h = '<div class="section-header">API Reference</div><div class="section-desc">' + filtered.length + ' endpoint(s) found.</div><div class="section-info"><b>Base URL:</b> http://localhost:5000/api<br><b>Auth:</b> Bearer Token (JWT)<br><b>Get Token:</b> POST /auth/login</div>';
+        var h = '<div class="section-header">API Reference</div><div class="section-desc">' + filtered.length + ' endpoint(s) found.</div><div class="section-info"><b>Base URL:</b> ' + escapeHtml(API_BASE) + '<br><b>Auth:</b> Bearer Token (JWT)<br><b>Get Token:</b> POST /auth/login</div>';
         filtered.forEach(function(ep) { h += renderCard(ep); });
         content.innerHTML = h;
         content.scrollTop = 0;
     }
 
     // ============================================
-    // GLOBAL FUNCTIONS
+    // AKSI (delegasi klik, tanpa inline onclick)
     // ============================================
-    window._toggle = function(id) {
+    function toggleEndpoint(id) {
         var el = document.getElementById('body-' + id);
         if (el) el.classList.toggle('open');
         activeId = id;
     };
 
-    window._copy = function(btn, id) {
+    function copyCurl(btn, id) {
         var ep = endpoints.find(function(e) { return e.id === id; });
         if (!ep) return;
-        var curl = 'curl -X ' + ep.method + 'https://backend-kappa-eight-33.vercel.app/' + ep.path;
-        if (ep.auth) curl += ' -H "Authorization: Bearer <TOKEN>"';
-        if (ep.body) curl += ' -H "Content-Type: application/json" -d \'' + ep.body.replace(/\n/g,' ').replace(/\s+/g,' ').trim() + '\'';
-        navigator.clipboard.writeText(curl).then(function() {
-            btn.textContent = 'COPIED';
+        function done(ok) {
+            btn.textContent = ok ? 'COPIED' : 'GAGAL COPY';
             btn.classList.add('copied');
             setTimeout(function() { btn.textContent = 'COPY'; btn.classList.remove('copied'); }, 1500);
-        });
-    };
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(buildCurl(ep)).then(function() { done(true); }, function() { done(false); });
+        } else {
+            done(false);
+        }
+    }
 
-    window._reset = function() {
+    function resetFilters() {
         state.method = 'all'; state.auth = 'all'; state.group = 'all'; state.search = '';
         searchInput.value = '';
         updateUI();
@@ -601,7 +620,7 @@
         endpoints.forEach(function(ep) { if (groups.indexOf(ep.group) === -1) groups.push(ep.group); });
         var gEl = document.getElementById('group-filters');
         gEl.innerHTML = '<li class="active" data-group="all"><span class="ck">+</span> ALL</li>';
-        groups.forEach(function(g) { gEl.innerHTML += '<li data-group="' + g + '"><span class="ck">+</span> ' + g + '</li>'; });
+        groups.forEach(function(g) { gEl.innerHTML += '<li data-group="' + escapeHtml(g) + '"><span class="ck">+</span> ' + escapeHtml(g) + '</li>'; });
 
         document.getElementById('ep-count').textContent = endpoints.length;
         document.getElementById('auth-count').textContent = authCounts['true'];
@@ -618,7 +637,7 @@
         ];
         var el = document.getElementById('trend-list');
         el.innerHTML = trending.map(function(t) {
-            return '<li data-search="' + t.search + '"><span class="rank">' + t.rank + '</span> ' + t.label + ' <em>' + t.change + '</em></li>';
+            return '<li data-search="' + escapeHtml(t.search) + '"><span class="rank">' + escapeHtml(t.rank) + '</span> ' + escapeHtml(t.label) + ' <em>' + escapeHtml(t.change) + '</em></li>';
         }).join('');
     }
 
@@ -639,6 +658,14 @@
     // ============================================
     document.addEventListener('click', function(e) {
         var t = e.target;
+
+        var act = t.closest('[data-action]');
+        if (act) {
+            if (act.dataset.action === 'toggle') toggleEndpoint(act.dataset.id);
+            else if (act.dataset.action === 'copy') copyCurl(act, act.dataset.id);
+            else if (act.dataset.action === 'reset') { e.preventDefault(); resetFilters(); }
+            return;
+        }
 
         var fli = t.closest('#filters li');
         if (fli) { state.method = fli.dataset.filter; updateUI(); renderAll(); return; }
@@ -662,10 +689,10 @@
         if (e.key === '/' && document.activeElement !== searchInput) { e.preventDefault(); searchInput.focus(); return; }
         if (e.key === 'Escape') {
             if (document.activeElement === searchInput) { searchInput.blur(); searchInput.value = ''; state.search = ''; renderAll(); }
-            else window._reset();
+            else resetFilters();
             return;
         }
-        if (e.key === 'r' && document.activeElement !== searchInput) { window._reset(); return; }
+        if (e.key === 'r' && document.activeElement !== searchInput) { resetFilters(); return; }
         if (document.activeElement === searchInput) return;
 
         var visible = Array.from(document.querySelectorAll('.endpoint:not(.hidden)'));
@@ -681,7 +708,7 @@
             var prev = Math.max(idx - 1, 0);
             if (visible[prev]) { activeId = visible[prev].dataset.id; visible[prev].scrollIntoView({ behavior:'smooth', block:'center' }); }
         }
-        if (e.key === 'Enter' && activeId) window._toggle(activeId);
+        if (e.key === 'Enter' && activeId) toggleEndpoint(activeId);
     });
 
     // ============================================
@@ -729,7 +756,5 @@
     setInterval(updateClock, 1000);
 })();
 </script>
-
-<div class="scanlines"></div>
 </body>
 </html>

@@ -17,4 +17,7 @@ export class ResponseHelper {
     static unauthorized(res: Response, message = 'Unauthorized') { return this.error(res, message, 401); }
     static forbidden(res: Response, message = 'Forbidden') { return this.error(res, message, 403); }
     static notFound(res: Response, message = 'Not Found') { return this.error(res, message, 404); }
+    static tooManyRequests(res: Response, message = 'Terlalu banyak permintaan, silakan coba lagi nanti') { return this.error(res, message, 429); }
+    static conflict(res: Response, message = 'Conflict') { return this.error(res, message, 409); }
+    static unprocessable(res: Response, message = 'Unprocessable Entity') { return this.error(res, message, 422); }
 }

@@ -1,3 +1,4 @@
+import { StatusPeminjaman } from '@prisma/client';
 // src/services/perpustakaan.service.ts
 import prisma from '../config/database';
 import { AppError } from '../utils/AppError';
@@ -198,7 +199,7 @@ export class PerpustakaanService {
 
     // Calculate fine if late
     let denda = 0;
-    let status = 'DIKEMBALIKAN';
+    const status: StatusPeminjaman = 'DIKEMBALIKAN';
 
     if (new Date() > peminjaman.batasKembali) {
       const daysLate = Math.ceil(

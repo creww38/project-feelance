@@ -42,8 +42,14 @@ const app = express();
 // SECURITY
 // ============================================
 app.use(helmet({ contentSecurityPolicy: false }));
+// CORS dibatasi ke FRONTEND_URL (boleh beberapa origin dipisah koma).
+// Tidak ada wildcard — credentials: true tidak aman dengan origin '*'.
+const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:3000')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
 app.use(cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+    origin: allowedOrigins,
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],

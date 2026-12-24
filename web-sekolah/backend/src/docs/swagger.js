@@ -39,7 +39,7 @@ const endpoints: Endpoint[] = [
     summary: 'Login user', auth: false, tags: ['Auth'],
     body: '{\n  "email": "admin@smansa.sch.id",\n  "password": "Admin123!"\n}',
     params: [],
-    response200: '{\n  "status": "success",\n  "message": "Login berhasil",\n  "data": {\n    "user": { "id":"uuid", "email":"...", "userRoles":[...] },\n    "accessToken": "eyJhbGciOiJIUzI1NiIs..."\n  }\n}',
+    response200: '{\n  "status": "success",\n  "message": "Login berhasil",\n  "data": {\n    "user": { "id":"uuid", "email":"...", "userRoles":[...] },\n    "accessToken": "<jwt-token>"\n  }\n}',
     errors: '401 | Email atau password salah\n401 | Akun dinonaktifkan\n400 | Validasi gagal'
   },
   {
@@ -59,9 +59,9 @@ const endpoints: Endpoint[] = [
   {
     id: 'auth-refresh', group: 'Authentication', method: 'POST', path: '/auth/refresh-token',
     summary: 'Refresh access token', auth: false, tags: ['Auth'],
-    body: '{\n  "refreshToken": "eyJhbGciOiJIUzI1NiIs..."\n}',
+    body: '{\n  "refreshToken": "<jwt-token>"\n}',
     params: [],
-    response200: '{\n  "status": "success",\n  "data": { "accessToken": "eyJ..." }\n}',
+    response200: '{\n  "status": "success",\n  "data": { "accessToken": "<jwt-token>" }\n}',
     errors: '401 | Token tidak valid atau kadaluarsa'
   },
   {

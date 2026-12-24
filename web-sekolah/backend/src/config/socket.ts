@@ -4,6 +4,7 @@ import { Server, Socket } from 'socket.io';
 import jwt from 'jsonwebtoken';
 import prisma from './database';
 import { logger } from './logger';
+import { getJwtSecret } from './jwt';
 
 interface AuthenticatedSocket extends Socket {
   userId?: string;
@@ -41,7 +42,7 @@ export class SocketConfig {
 
         const decoded = jwt.verify(
           token,
-          process.env.JWT_ACCESS_SECRET || 'secret'
+          getJwtSecret('access')
         ) as any;
 
         const user = await prisma.user.findUnique({

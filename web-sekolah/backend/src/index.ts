@@ -16,16 +16,20 @@ const startServer = async () => {
     const connected = await connectDB();
 
     if (!connected) {
-      console.error('❌ Failed to connect to database');
-      process.exit(1);
+      if (process.env.NODE_ENV === 'production') {
+        console.error('❌ Failed to connect to database');
+        process.exit(1);
+      }
+      console.warn(
+        '⚠️ Database belum terhubung (cek DATABASE_URL) — server tetap start untuk development, ' +
+          'endpoint yang butuh database akan error sampai koneksi beres.'
+      );
     }
-
-    console.log('📦 Database connected successfully');
 
     // ============================================
     // LOCAL DEVELOPMENT: Start HTTP server
     // ============================================
-    if (process.env.VERCEL !== '1' && process.env.NODE_ENV !== 'production') {
+    if (process.env.VERCEL !== '1') {
       const httpServer = createServer(app);
 
       httpServer.listen(PORT, () => {
@@ -55,7 +59,7 @@ const startServer = async () => {
         });
       });
     } else {
-      // Vercel/Production: Export app only (no listen)
+      // Vercel serverless: export app saja (tanpa listen)
       console.log('📦 Running in serverless mode (Vercel)');
     }
   } catch (error) {

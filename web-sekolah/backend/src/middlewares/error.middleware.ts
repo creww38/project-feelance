@@ -1,14 +1,9 @@
 import { Request, Response, NextFunction } from 'express';
+import { AppError } from '../utils/AppError';
 
-export class AppError extends Error {
-  public statusCode: number;
-
-  constructor(message: string, statusCode: number) {
-    super(message);
-    this.statusCode = statusCode;
-    Error.captureStackTrace(this, this.constructor);
-  }
-}
+// Re-export agar import lama dari middleware ini tetap bekerja,
+// dengan satu kelas AppError yang sama di seluruh aplikasi.
+export { AppError };
 
 export const errorHandler = (
   err: Error | AppError,

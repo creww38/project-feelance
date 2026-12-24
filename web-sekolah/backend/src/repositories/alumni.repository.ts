@@ -1,8 +1,9 @@
+import { Prisma } from '@prisma/client';
 import prisma from '../config/database';
 import { PaginationOptions } from '../utils/pagination';
 
 export class AlumniRepository {
-  private defaultInclude = {
+  private defaultInclude: Prisma.AlumniInclude = {
     siswa: {
       include: {
         user: {
